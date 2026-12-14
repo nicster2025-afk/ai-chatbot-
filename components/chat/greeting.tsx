@@ -61,7 +61,7 @@ export const Greeting = () => (
       animate={{ opacity: 1, y: 0 }}
       initial={{ opacity: 0, y: 14 }}
       transition={{ delay: 0.55, duration: 0.55 }}
-      className="mt-10 grid w-full max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3"
+      className="mt-8 mb-32 grid w-full max-w-2xl grid-cols-1 gap-3 sm:mb-16 sm:grid-cols-3"
     >
       {suggestions.map((item) => {
         const Icon = item.icon;
