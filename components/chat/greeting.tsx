@@ -1,22 +1,91 @@
+
 import { motion } from "framer-motion";
+import {
+  Code2,
+  Lightbulb,
+  PenLine,
+  Sparkles,
+} from "lucide-react";
+
+const suggestions = [
+  {
+    icon: Code2,
+    title: "Write code",
+    description: "Build, debug, and improve your code.",
+  },
+  {
+    icon: Lightbulb,
+    title: "Explore ideas",
+    description: "Think through concepts and solutions.",
+  },
+  {
+    icon: PenLine,
+    title: "Write something",
+    description: "Create, rewrite, and refine your work.",
+  },
+];
 
 export const Greeting = () => (
-  <div className="flex flex-col items-center px-4" key="overview">
+  <div
+    className="relative flex w-full flex-col items-center px-4 pt-16 md:pt-24"
+    key="overview"
+  >
     <motion.div
       animate={{ opacity: 1, y: 0 }}
-      className="text-center font-semibold text-2xl tracking-tight text-foreground md:text-3xl"
-      initial={{ opacity: 0, y: 10 }}
-      transition={{ delay: 0.35, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ opacity: 0, y: 14 }}
+      transition={{ delay: 0.15, duration: 0.55 }}
+      className="flex size-14 items-center justify-center rounded-2xl border border-blue-400/20 bg-blue-500/10 shadow-lg shadow-blue-500/10"
+    >
+      <Sparkles className="size-7 text-blue-400" />
+    </motion.div>
+
+    <motion.h1
+      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 14 }}
+      transition={{ delay: 0.3, duration: 0.55 }}
+      className="mt-7 text-center font-semibold text-3xl tracking-tight text-slate-100 md:text-4xl"
     >
       What can I help with?
-    </motion.div>
+    </motion.h1>
+
+    <motion.p
+      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 14 }}
+      transition={{ delay: 0.4, duration: 0.55 }}
+      className="mt-3 max-w-md text-center text-sm leading-6 text-slate-400 md:text-base"
+    >
+      Your ideas, questions, and projects start here.
+      Let’s make something useful.
+    </motion.p>
+
     <motion.div
       animate={{ opacity: 1, y: 0 }}
-      className="mt-3 text-center text-muted-foreground/80 text-sm"
-      initial={{ opacity: 0, y: 10 }}
-      transition={{ delay: 0.5, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ opacity: 0, y: 14 }}
+      transition={{ delay: 0.55, duration: 0.55 }}
+      className="mt-10 grid w-full max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3"
     >
-      Ask a question, write code, or explore ideas.
+      {suggestions.map((item) => {
+        const Icon = item.icon;
+
+        return (
+          <div
+            key={item.title}
+            className="rounded-2xl border border-white/[0.07] bg-[#111c2e] p-4 transition-colors hover:border-blue-400/30"
+          >
+            <div className="mb-3 flex size-9 items-center justify-center rounded-xl bg-blue-500/10">
+              <Icon className="size-[18px] text-blue-400" />
+            </div>
+
+            <h2 className="text-sm font-semibold text-slate-200">
+              {item.title}
+            </h2>
+
+            <p className="mt-1 text-xs leading-5 text-slate-500">
+              {item.description}
+            </p>
+          </div>
+        );
+      })}
     </motion.div>
   </div>
 );
