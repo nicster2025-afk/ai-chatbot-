@@ -502,7 +502,7 @@ function PureMultimodalInput({
       </div>
 
       <PromptInput
-        className="[&>div]:rounded-2xl [&>div]:border [&>div]:border-border/30 [&>div]:bg-card/70 [&>div]:shadow-[var(--shadow-composer)] [&>div]:transition-shadow [&>div]:duration-300 [&>div]:focus-within:shadow-[var(--shadow-composer-focus)]"
+        className="relative [&>div]:rounded-2xl [&>div]:border [&>div]:border-white/[0.09] [&>div]:bg-[#0B1220] [&>div]:shadow-[0_8px_35px_rgba(0,0,0,0.25)] [&>div]:transition-all [&>div]:duration-300 [&>div]:focus-within:border-blue-500/50 [&>div]:focus-within:shadow-[0_0_0_3px_rgba(59,130,246,0.08),0_12px_40px_rgba(0,0,0,0.3)]"
         onSubmit={handlePromptSubmit}
       >
         {(attachments.length > 0 || uploadQueue.length > 0) && (
