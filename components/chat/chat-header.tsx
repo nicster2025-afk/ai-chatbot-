@@ -5,7 +5,10 @@ import { PanelLeftIcon, Sparkles } from "lucide-react";
 import { memo } from "react";
 import { Button } from "@/components/ui/button";
 import { useSidebar } from "@/components/ui/sidebar";
-import { VisibilitySelector, type VisibilityType } from "./visibility-selector";
+import {
+  VisibilitySelector,
+  type VisibilityType,
+} from "./visibility-selector";
 
 function PureChatHeader({
   chatId,
@@ -23,9 +26,9 @@ function PureChatHeader({
   }
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center gap-3 border-b border-white/5 bg-[#0b1220] px-3 md:px-5">
+    <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center gap-3 border-b border-purple-500/10 bg-[#08060d]/95 px-3 backdrop-blur-xl md:px-5">
       <Button
-        className="size-9 rounded-xl text-slate-400 hover:bg-blue-500/10 hover:text-blue-400 md:hidden"
+        className="size-9 rounded-xl text-purple-300/70 hover:bg-purple-500/10 hover:text-purple-300 md:hidden"
         onClick={toggleSidebar}
         size="icon"
         variant="ghost"
@@ -33,16 +36,16 @@ function PureChatHeader({
         <PanelLeftIcon className="size-5" />
       </Button>
 
-      <div className="flex items-center gap-2.5">
-        <div className="flex size-9 items-center justify-center rounded-xl border border-blue-400/20 bg-blue-500/10">
-          <Sparkles className="size-5 text-blue-400" />
+      <div className="flex items-center gap-3">
+        <div className="flex size-10 items-center justify-center rounded-xl border border-purple-400/25 bg-purple-500/10 shadow-[0_0_18px_rgba(168,85,247,0.12)]">
+          <Sparkles className="size-5 text-purple-300" />
         </div>
 
         <div className="flex flex-col">
-          <span className="text-sm font-semibold tracking-tight text-slate-100">
-            AI Assistant
+          <span className="bg-gradient-to-r from-purple-200 via-fuchsia-300 to-purple-400 bg-clip-text text-sm font-bold tracking-[0.16em] text-transparent">
+            ARCH
           </span>
-          <span className="text-[10px] font-medium tracking-wider text-slate-500">
+          <span className="text-[9px] font-medium tracking-[0.2em] text-purple-300/45">
             INTELLIGENCE, REIMAGINED
           </span>
         </div>
@@ -64,6 +67,7 @@ export const ChatHeader = memo(
   PureChatHeader,
   (prevProps, nextProps) =>
     prevProps.chatId === nextProps.chatId &&
-    prevProps.selectedVisibilityType === nextProps.selectedVisibilityType &&
+    prevProps.selectedVisibilityType ===
+      nextProps.selectedVisibilityType &&
     prevProps.isReadonly === nextProps.isReadonly
 );
