@@ -543,7 +543,7 @@ function PureMultimodalInput({
           ref={textareaRef}
           value={input}
         />
-        <PromptInputFooter className="px-3 pb-3">
+        <PromptInputFooter className="border-t border-white/[0.05] px-4 py-3">
           <PromptInputTools>
             <AttachmentsButton
               fileInputRef={fileInputRef}
