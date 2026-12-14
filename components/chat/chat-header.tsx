@@ -1,4 +1,3 @@
-
 "use client";
 
 import { PanelLeftIcon, Sparkles } from "lucide-react";
