@@ -1,6 +1,6 @@
 "use client";
 
-import { PanelLeftIcon, Sparkles } from "lucide-react";
+import { PanelLeftIcon } from "lucide-react";
 import { memo } from "react";
 import { Button } from "@/components/ui/button";
 import { useSidebar } from "@/components/ui/sidebar";
