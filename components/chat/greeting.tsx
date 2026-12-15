@@ -35,7 +35,7 @@ export const Greeting = () => {
 
   return (
     <div
-      className="relative flex w-full flex-col items-center px-4 pt-6 pb-32 md:pt-12 md:pb-40"
+      className="relative flex w-full flex-col items-center px-4 pt-14 pb-8 md:pt-12 md:pb-12"
       key="overview"
     >
       <motion.div
@@ -69,7 +69,7 @@ export const Greeting = () => {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.25, duration: 0.5 }}
-        className="mt-6 w-full max-w-3xl"
+        className="mt-5 w-full max-w-3xl"
       >
         <div className="relative overflow-hidden rounded-2xl border border-purple-400/20 bg-[#100b18] shadow-[0_0_35px_rgba(147,51,234,0.12)]">
           <AnimatePresence mode="wait">
