@@ -2,7 +2,6 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const slides = [
@@ -34,24 +33,25 @@ export const Greeting = () => {
   const slide = slides[activeSlide];
 
   return (
-    <div
-      className="relative flex w-full flex-col items-center px-4 pt-14 pb-8 md:pt-12 md:pb-12"
-      key="overview"
-    >
+    <div className="relative flex w-full flex-col items-center px-4 pt-14 pb-8 md:pt-12 md:pb-12">
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="flex size-12 items-center justify-center rounded-2xl border border-purple-400/25 bg-purple-500/10 shadow-lg shadow-purple-500/10"
+        className="flex size-12 items-center justify-center overflow-hidden rounded-2xl border border-purple-400/25 bg-purple-500/10 shadow-lg shadow-purple-500/10"
       >
-        <Sparkles className="size-6 text-purple-300" />
+        <img
+          src="/arch/arch-app-icon.webp"
+          alt="ARCH emblem"
+          className="size-full object-contain"
+        />
       </motion.div>
 
       <motion.h1
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1, duration: 0.4 }}
-        className="mt-4 text-center bg-gradient-to-r from-purple-200 via-fuchsia-300 to-purple-400 bg-clip-text text-2xl font-semibold tracking-tight text-transparent sm:text-3xl md:text-4xl"
+        className="mt-4 bg-gradient-to-r from-purple-200 via-fuchsia-300 to-purple-400 bg-clip-text text-center text-2xl font-semibold tracking-tight text-transparent sm:text-3xl md:text-4xl"
       >
         What can I help with?
       </motion.h1>
