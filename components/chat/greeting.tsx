@@ -24,9 +24,35 @@ const suggestions = [
   },
 ];
 
+function SuggestionCard({
+  item,
+}: {
+  item: (typeof suggestions)[number];
+}) {
+  const Icon = item.icon;
+
+  return (
+    <div className="flex w-56 shrink-0 items-center gap-3 rounded-2xl border border-purple-400/15 bg-[#120d1c] p-4 transition-all duration-300 hover:border-purple-400/40 hover:shadow-[0_0_25px_rgba(168,85,247,0.12)]">
+      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-purple-400/15 bg-purple-500/10">
+        <Icon className="size-5 text-purple-300" />
+      </div>
+
+      <div className="min-w-0">
+        <h2 className="text-sm font-semibold text-slate-200">
+          {item.title}
+        </h2>
+
+        <p className="mt-1 text-xs leading-5 text-slate-500">
+          {item.description}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export const Greeting = () => (
   <div
-    className="relative flex w-full flex-col items-center px-4 pt-16 md:pt-24"
+    className="relative flex w-full flex-col items-center px-4 pt-16 pb-36 md:pt-24"
     key="overview"
   >
     <motion.div
@@ -42,7 +68,7 @@ export const Greeting = () => (
       animate={{ opacity: 1, y: 0 }}
       initial={{ opacity: 0, y: 14 }}
       transition={{ delay: 0.3, duration: 0.55 }}
-      className="mt-7 text-center bg-gradient-to-r from-purple-200 via-fuchsia-300 to-purple-400 bg-clip-text font-semibold text-3xl tracking-tight text-transparent md:text-4xl"
+      className="mt-7 bg-gradient-to-r from-purple-200 via-fuchsia-300 to-purple-400 bg-clip-text text-center text-3xl font-semibold tracking-tight text-transparent md:text-4xl"
     >
       What can I help with?
     </motion.h1>
@@ -58,33 +84,35 @@ export const Greeting = () => (
     </motion.p>
 
     <motion.div
-      animate={{ opacity: 1, y: 0 }}
       initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.55, duration: 0.55 }}
-      className="mt-8 mb-32 grid w-full max-w-2xl grid-cols-1 gap-3 sm:mb-16 sm:grid-cols-3"
+      className="mt-10 w-full max-w-4xl overflow-hidden"
     >
-      {suggestions.map((item) => {
-        const Icon = item.icon;
-
-        return (
+      <motion.div
+        className="flex w-max gap-3"
+        animate={{ x: ["0%", "-50%"] }}
+        transition={{
+          duration: 24,
+          ease: "linear",
+          repeat: Infinity,
+        }}
+      >
+        {[0, 1].map((group) => (
           <div
-            key={item.title}
-            className="rounded-2xl border border-purple-400/[0.10] bg-[#120d1c] p-4 transition-all duration-300 hover:border-purple-400/30 hover:bg-[#191025] hover:shadow-[0_0_25px_rgba(168,85,247,0.08)]"
+            key={group}
+            aria-hidden={group === 1}
+            className="flex shrink-0 gap-3"
           >
-            <div className="mb-3 flex size-9 items-center justify-center rounded-xl border border-purple-400/10 bg-purple-500/10">
-              <Icon className="size-[18px] text-purple-300" />
-            </div>
-
-            <h2 className="text-sm font-semibold text-slate-200">
-              {item.title}
-            </h2>
-
-            <p className="mt-1 text-xs leading-5 text-slate-500">
-              {item.description}
-            </p>
+            {suggestions.map((item) => (
+              <SuggestionCard
+                key={`${group}-${item.title}`}
+                item={item}
+              />
+            ))}
           </div>
-        );
-      })}
+        ))}
+      </motion.div>
     </motion.div>
   </div>
 );
