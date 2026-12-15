@@ -35,10 +35,13 @@ function PureChatHeader({
         <PanelLeftIcon className="size-5" />
       </Button>
 
-      <div className="flex items-center gap-3">
-        <div className="flex size-10 items-center justify-center rounded-xl border border-purple-400/25 bg-purple-500/10 shadow-[0_0_18px_rgba(168,85,247,0.12)]">
-          <Sparkles className="size-5 text-purple-300" />
-        </div>
+      <div className="flex size-10 items-center justify-center overflow-hidden rounded-xl border border-purple-400/25 bg-purple-500/10 shadow-lg shadow-purple-500/10">
+  <img
+    src="/arch/arch-app-icon.webp"
+    alt="ARCH"
+    className="size-full object-contain"
+  />
+</div>
 
         <div className="flex flex-col">
           <span className="bg-gradient-to-r from-purple-200 via-fuchsia-300 to-purple-400 bg-clip-text text-sm font-bold tracking-[0.16em] text-transparent">
