@@ -1,118 +1,133 @@
-import { motion } from "framer-motion";
-import {
-  Code2,
-  Lightbulb,
-  PenLine,
-  Sparkles,
-} from "lucide-react";
 
-const suggestions = [
+"use client";
+
+import { AnimatePresence, motion } from "framer-motion";
+import { BookOpen, Code2, Lightbulb, Sparkles } from "lucide-react";
+import { useEffect, useState } from "react";
+
+const slides = [
   {
-    icon: Code2,
     title: "Write code",
-    description: "Build, debug, and improve your code.",
+    description: "Build, debug, and bring your ideas to life.",
+    image: "/arch/arch-code.webp",
+    icon: Code2,
   },
   {
-    icon: Lightbulb,
     title: "Explore ideas",
-    description: "Think through concepts and solutions.",
+    description: "Discover possibilities and think beyond limits.",
+    image: "/arch/arch-explore.webp",
+    icon: Lightbulb,
   },
   {
-    icon: PenLine,
-    title: "Write something",
-    description: "Create, rewrite, and refine your work.",
+    title: "Learn something",
+    description: "Understand new concepts and expand your knowledge.",
+    image: "/arch/arch-learn.webp",
+    icon: BookOpen,
   },
 ];
 
-function SuggestionCard({
-  item,
-}: {
-  item: (typeof suggestions)[number];
-}) {
-  const Icon = item.icon;
+export const Greeting = () => {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveSlide((current) => (current + 1) % slides.length);
+    }, 6000);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  const slide = slides[activeSlide];
+  const Icon = slide.icon;
 
   return (
-    <div className="flex w-56 shrink-0 items-center gap-3 rounded-2xl border border-purple-400/15 bg-[#120d1c] p-4 transition-all duration-300 hover:border-purple-400/40 hover:shadow-[0_0_25px_rgba(168,85,247,0.12)]">
-      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-purple-400/15 bg-purple-500/10">
-        <Icon className="size-5 text-purple-300" />
-      </div>
-
-      <div className="min-w-0">
-        <h2 className="text-sm font-semibold text-slate-200">
-          {item.title}
-        </h2>
-
-        <p className="mt-1 text-xs leading-5 text-slate-500">
-          {item.description}
-        </p>
-      </div>
-    </div>
-  );
-}
-
-export const Greeting = () => (
-  <div
-    className="relative flex w-full flex-col items-center px-4 pt-16 pb-36 md:pt-24"
-    key="overview"
-  >
-    <motion.div
-      animate={{ opacity: 1, y: 0 }}
-      initial={{ opacity: 0, y: 14 }}
-      transition={{ delay: 0.15, duration: 0.55 }}
-      className="flex size-14 items-center justify-center rounded-2xl border border-purple-400/25 bg-purple-500/10 shadow-lg shadow-purple-500/10"
-    >
-      <Sparkles className="size-7 text-purple-300" />
-    </motion.div>
-
-    <motion.h1
-      animate={{ opacity: 1, y: 0 }}
-      initial={{ opacity: 0, y: 14 }}
-      transition={{ delay: 0.3, duration: 0.55 }}
-      className="mt-7 bg-gradient-to-r from-purple-200 via-fuchsia-300 to-purple-400 bg-clip-text text-center text-3xl font-semibold tracking-tight text-transparent md:text-4xl"
-    >
-      What can I help with?
-    </motion.h1>
-
-    <motion.p
-      animate={{ opacity: 1, y: 0 }}
-      initial={{ opacity: 0, y: 14 }}
-      transition={{ delay: 0.4, duration: 0.55 }}
-      className="mt-3 max-w-md text-center text-sm leading-6 text-slate-400 md:text-base"
-    >
-      Your ideas, questions, and projects start here.
-      Let’s make something useful.
-    </motion.p>
-
-    <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.55, duration: 0.55 }}
-      className="mt-10 w-full max-w-4xl overflow-hidden"
+    <div
+      className="relative flex w-full flex-col items-center px-4 pt-12 pb-40 md:pt-20"
+      key="overview"
     >
       <motion.div
-        className="flex w-max gap-3"
-        animate={{ x: ["0%", "-50%"] }}
-        transition={{
-          duration: 24,
-          ease: "linear",
-          repeat: Infinity,
-        }}
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className="flex size-14 items-center justify-center rounded-2xl border border-purple-400/25 bg-purple-500/10 shadow-lg shadow-purple-500/10"
       >
-        {[0, 1].map((group) => (
-          <div
-            key={group}
-            aria-hidden={group === 1}
-            className="flex shrink-0 gap-3"
-          >
-            {suggestions.map((item) => (
-              <SuggestionCard
-                key={`${group}-${item.title}`}
-                item={item}
-              />
-            ))}
-          </div>
-        ))}
+        <Sparkles className="size-7 text-purple-300" />
       </motion.div>
-    </motion.div>
-  </div>
-);
+
+      <motion.h1
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.1, duration: 0.5 }}
+        className="mt-6 text-center bg-gradient-to-r from-purple-200 via-fuchsia-300 to-purple-400 bg-clip-text text-3xl font-semibold tracking-tight text-transparent md:text-4xl"
+      >
+        What can I help with?
+      </motion.h1>
+
+      <motion.p
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2, duration: 0.5 }}
+        className="mt-3 max-w-md text-center text-sm leading-6 text-slate-400 md:text-base"
+      >
+        Your ideas, questions, and projects start here.
+        Let’s make something useful.
+      </motion.p>
+
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3, duration: 0.6 }}
+        className="mt-8 w-full max-w-3xl"
+      >
+        <div className="relative overflow-hidden rounded-3xl border border-purple-400/20 bg-[#100b18] shadow-[0_0_45px_rgba(147,51,234,0.12)]">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeSlide}
+              initial={{ opacity: 0, scale: 1.025 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.985 }}
+              transition={{ duration: 0.8, ease: "easeInOut" }}
+              className="relative flex min-h-[300px] flex-col justify-end bg-cover bg-center p-6 sm:min-h-[360px] sm:p-9"
+              style={{
+                backgroundImage: `linear-gradient(to top, rgba(8, 6, 13, 0.98) 0%, rgba(8, 6, 13, 0.55) 48%, rgba(8, 6, 13, 0.12) 100%), url("${slide.image}")`,
+              }}
+            >
+              <div className="absolute inset-0 bg-purple-950/10" />
+
+              <div className="relative z-10">
+                <div className="mb-4 flex size-11 items-center justify-center rounded-xl border border-purple-300/30 bg-purple-500/20 backdrop-blur-md">
+                  <Icon className="size-5 text-purple-200" />
+                </div>
+
+                <h2 className="text-2xl font-bold tracking-tight text-white sm:text-4xl">
+                  {slide.title}
+                </h2>
+
+                <p className="mt-2 max-w-md text-sm leading-6 text-slate-300 sm:text-base">
+                  {slide.description}
+                </p>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        <div className="mt-4 flex items-center justify-center gap-2">
+          {slides.map((item, index) => (
+            <button
+              key={item.title}
+              type="button"
+              onClick={() => setActiveSlide(index)}
+              aria-label={`Show ${item.title}`}
+              aria-current={activeSlide === index ? "true" : undefined}
+              className={`h-2 rounded-full transition-all duration-300 ${
+                activeSlide === index
+                  ? "w-8 bg-purple-400"
+                  : "w-2 bg-purple-400/30 hover:bg-purple-400/60"
+              }`}
+            />
+          ))}
+        </div>
+      </motion.div>
+    </div>
+  );
+};
