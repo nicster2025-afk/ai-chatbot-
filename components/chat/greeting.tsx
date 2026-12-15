@@ -33,52 +33,69 @@ export const Greeting = () => {
   const slide = slides[activeSlide];
 
   return (
-    <div className="relative flex w-full flex-col items-center px-4 pt-14 pb-8 md:pt-12 md:pb-12">
+    <div className="relative flex w-full flex-col items-center px-4 pb-10 pt-12 sm:pt-16 md:pb-14">
+      {/* ARCH emblem */}
       <motion.div
-        initial={{ opacity: 0, y: 10 }}
+        initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="flex size-12 items-center justify-center overflow-hidden rounded-2xl border border-purple-400/25 bg-purple-500/10 shadow-lg shadow-purple-500/10"
+        className="flex size-14 items-center justify-center overflow-hidden rounded-2xl border border-white/[0.09] bg-[#141417] shadow-xl shadow-black/20"
       >
         <img
           src="/arch/arch-app-icon.webp"
-          alt="ARCH emblem"
+          alt="ARCH"
           className="size-full object-contain"
         />
       </motion.div>
 
+      {/* Brand label */}
+      <motion.div
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.08, duration: 0.4 }}
+        className="mt-5 flex items-center gap-2"
+      >
+        <span className="size-1.5 rounded-full bg-violet-400" />
+        <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-zinc-500">
+          ARCH Intelligence
+        </span>
+      </motion.div>
+
+      {/* Main heading */}
       <motion.h1
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.1, duration: 0.4 }}
-        className="mt-4 bg-gradient-to-r from-purple-200 via-fuchsia-300 to-purple-400 bg-clip-text text-center text-2xl font-semibold tracking-tight text-transparent sm:text-3xl md:text-4xl"
+        transition={{ delay: 0.12, duration: 0.4 }}
+        className="mt-4 text-center text-3xl font-semibold tracking-[-0.045em] text-zinc-50 sm:text-4xl md:text-5xl"
       >
         What can I help with?
       </motion.h1>
 
+      {/* Supporting text */}
       <motion.p
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2, duration: 0.4 }}
-        className="mt-2 max-w-md text-center text-xs leading-5 text-slate-400 sm:text-sm"
+        className="mt-3 max-w-md text-center text-sm leading-6 text-zinc-400 sm:text-base"
       >
-        Your ideas, questions, and projects start here.
+        A smarter space to build, explore, research and bring your ideas to life.
       </motion.p>
 
+      {/* Showcase */}
       <motion.div
-        initial={{ opacity: 0, y: 12 }}
+        initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.25, duration: 0.5 }}
-        className="mt-5 w-full max-w-3xl"
+        className="mt-9 w-full max-w-3xl"
       >
-        <div className="relative overflow-hidden rounded-2xl border border-purple-400/20 bg-[#100b18] shadow-[0_0_35px_rgba(147,51,234,0.12)]">
+        <div className="relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#111114] shadow-[0_20px_60px_rgba(0,0,0,0.3)]">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeSlide}
-              initial={{ opacity: 0.3, scale: 1.015 }}
+              initial={{ opacity: 0, scale: 1.01 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.99 }}
-              transition={{ duration: 0.7, ease: "easeInOut" }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.65, ease: "easeInOut" }}
               className="relative aspect-[16/9] w-full bg-center bg-no-repeat"
               style={{
                 backgroundImage: `url("${slide.image}")`,
@@ -90,7 +107,8 @@ export const Greeting = () => {
           </AnimatePresence>
         </div>
 
-        <div className="mt-3 flex items-center justify-center gap-2">
+        {/* Carousel navigation */}
+        <div className="mt-5 flex items-center justify-center gap-2.5">
           {slides.map((item, index) => (
             <button
               key={item.title}
@@ -98,14 +116,18 @@ export const Greeting = () => {
               onClick={() => setActiveSlide(index)}
               aria-label={`Show ${item.title}`}
               aria-current={activeSlide === index ? "true" : undefined}
-              className={`h-2 rounded-full transition-all duration-300 ${
+              className={`h-1.5 rounded-full transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-400 ${
                 activeSlide === index
-                  ? "w-8 bg-purple-400"
-                  : "w-2 bg-purple-400/30 hover:bg-purple-400/60"
+                  ? "w-8 bg-violet-400"
+                  : "w-1.5 bg-zinc-600 hover:bg-zinc-400"
               }`}
             />
           ))}
         </div>
+
+        <p className="mt-3 text-center text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-600">
+          Built for ideas without limits
+        </p>
       </motion.div>
     </div>
   );
