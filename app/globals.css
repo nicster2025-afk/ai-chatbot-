@@ -51,56 +51,63 @@
   color-scheme: dark;
   --radius: 0.85rem;
 
-  --background: #08060d;
-  --foreground: #f4edff;
+  /* ARCH: Obsidian */
+  --background: #09090b;
+  --foreground: #fafafa;
 
-  --card: #120d1c;
-  --card-foreground: #f4edff;
+  /* Surfaces */
+  --card: #111114;
+  --card-foreground: #fafafa;
 
-  --popover: #151020;
-  --popover-foreground: #f4edff;
+  --popover: #18181b;
+  --popover-foreground: #fafafa;
 
-  --primary: #a855f7;
+  /* Brand */
+  --primary: #7c3aed;
   --primary-foreground: #ffffff;
 
-  --secondary: #21142f;
-  --secondary-foreground: #e9d5ff;
+  --secondary: #1c1c22;
+  --secondary-foreground: #e4e4e7;
 
-  --muted: #191224;
-  --muted-foreground: #a397b5;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
 
-  --accent: #28143d;
-  --accent-foreground: #d8b4fe;
+  --accent: #211832;
+  --accent-foreground: #c4b5fd;
 
   --destructive: #ef4444;
 
-  --border: #30203f;
-  --input: #30203f;
-  --ring: #c084fc;
+  /* Borders and focus */
+  --border: #27272a;
+  --input: #303036;
+  --ring: #8b5cf6;
 
-  --chart-1: #a855f7;
-  --chart-2: #c084fc;
-  --chart-3: #7e22ce;
-  --chart-4: #e879f9;
-  --chart-5: #8b5cf6;
+  /* Charts */
+  --chart-1: #8b5cf6;
+  --chart-2: #a78bfa;
+  --chart-3: #6366f1;
+  --chart-4: #c084fc;
+  --chart-5: #71717a;
 
-  --sidebar: #0b0812;
-  --sidebar-foreground: #e9d5ff;
-  --sidebar-primary: #a855f7;
+  /* Sidebar */
+  --sidebar: #0c0c0f;
+  --sidebar-foreground: #e4e4e7;
+  --sidebar-primary: #8b5cf6;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #21142f;
-  --sidebar-accent-foreground: #d8b4fe;
-  --sidebar-border: #24172f;
-  --sidebar-ring: #c084fc;
+  --sidebar-accent: #1c1826;
+  --sidebar-accent-foreground: #c4b5fd;
+  --sidebar-border: #242428;
+  --sidebar-ring: #8b5cf6;
 
+  /* Shadows */
   --shadow-card: 0 4px 18px rgb(0 0 0 / 25%);
-  --shadow-float: 0 16px 48px rgb(0 0 0 / 45%);
-  --shadow-composer: 0 4px 18px rgb(0 0 0 / 30%);
+  --shadow-float: 0 16px 48px rgb(0 0 0 / 40%);
+  --shadow-composer: 0 4px 18px rgb(0 0 0 / 25%);
   --shadow-composer-focus:
-    0 0 0 1px rgb(168 85 247 / 45%),
-    0 8px 28px rgb(168 85 247 / 12%);
+    0 0 0 1px rgb(124 58 237 / 40%),
+    0 8px 28px rgb(124 58 237 / 10%);
   --shadow-inset: inset 0 1px 2px rgb(255 255 255 / 3%);
-  --shadow-glow: 0 0 28px rgb(168 85 247 / 22%);
+  --shadow-glow: 0 0 24px rgb(124 58 237 / 12%);
 
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -232,8 +239,8 @@ textarea:focus-visible {
 }
 
 @keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgb(168 85 247 / 0%); }
-  50% { box-shadow: 0 0 0 4px rgb(168 85 247 / 16%); }
+  0%, 100% { box-shadow: 0 0 0 0 rgb(124 58 237 / 0%); }
+  50% { box-shadow: 0 0 0 4px rgb(124 58 237 / 12%); }
 }
 
 @keyframes subtle-lift {
@@ -295,13 +302,13 @@ textarea:focus-visible {
 .ͼo.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground,
 .ͼo.cm-selectionBackground,
 .ͼo.cm-content::selection {
-  background: rgb(168 85 247 / 18%) !important;
+  background: rgb(124 58 237 / 18%) !important;
 }
 
 .dark .ͼo.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground,
 .dark .ͼo.cm-selectionBackground,
 .dark .ͼo.cm-content::selection {
-  background: rgb(168 85 247 / 25%) !important;
+  background: rgb(124 58 237 / 22%) !important;
 }
 
 .cm-activeLine {
@@ -326,13 +333,13 @@ textarea:focus-visible {
 }
 
 .cm-cursor {
-  border-left-color: #c084fc !important;
+  border-left-color: #a78bfa !important;
   border-left-width: 2px !important;
 }
 
 .cm-matchingBracket {
-  outline: 1px solid rgb(168 85 247 / 40%);
-  background: rgb(168 85 247 / 14%) !important;
+  outline: 1px solid rgb(124 58 237 / 35%);
+  background: rgb(124 58 237 / 12%) !important;
   border-radius: 2px;
 }
 
@@ -344,7 +351,7 @@ textarea:focus-visible {
 
 @layer base {
   * {
-    scrollbar-color: rgb(192 132 252 / 30%) transparent;
+    scrollbar-color: rgb(161 161 170 / 25%) transparent;
     scrollbar-width: thin;
   }
 
@@ -358,12 +365,12 @@ textarea:focus-visible {
   }
 
   *::-webkit-scrollbar-thumb {
-    background: rgb(192 132 252 / 25%);
+    background: rgb(161 161 170 / 22%);
     border-radius: 9999px;
   }
 
   *::-webkit-scrollbar-thumb:hover {
-    background: rgb(168 85 247 / 55%);
+    background: rgb(124 58 237 / 55%);
   }
 
   *::-webkit-scrollbar-corner {
