@@ -35,7 +35,7 @@ function PureChatHeader({
         <PanelLeftIcon className="size-5" />
       </Button>
 
-      <div className="flex size-10 items-center justify-center overflow-hidden rounded-xl border border-purple-400/25 bg-purple-500/10 shadow-lg shadow-purple-500/10">
+     <div className="flex size-10 items-center justify-center overflow-hidden rounded-xl border border-purple-400/25 bg-purple-500/10 shadow-lg shadow-purple-500/10">
   <img
     src="/arch/arch-app-icon.webp"
     alt="ARCH"
