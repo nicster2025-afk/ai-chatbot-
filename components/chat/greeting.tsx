@@ -34,7 +34,6 @@ export const Greeting = () => {
 
   return (
     <div className="relative flex w-full flex-col items-center px-4 pb-10 pt-12 sm:pt-16 md:pb-14">
-      {/* ARCH emblem */}
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
@@ -48,7 +47,6 @@ export const Greeting = () => {
         />
       </motion.div>
 
-      {/* Brand label */}
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
@@ -61,7 +59,6 @@ export const Greeting = () => {
         </span>
       </motion.div>
 
-      {/* Main heading */}
       <motion.h1
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -71,7 +68,6 @@ export const Greeting = () => {
         What can I help with?
       </motion.h1>
 
-      {/* Supporting text */}
       <motion.p
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -81,7 +77,6 @@ export const Greeting = () => {
         A smarter space to build, explore, research and bring your ideas to life.
       </motion.p>
 
-      {/* Showcase */}
       <motion.div
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
@@ -92,22 +87,21 @@ export const Greeting = () => {
           <AnimatePresence mode="wait">
             <motion.div
               key={activeSlide}
-              initial={{ opacity: 0, scale: 1.01 }}
-              animate={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.65, ease: "easeInOut" }}
-              className="relative aspect-[16/9] w-full bg-center bg-no-repeat"
-              style={{
-                backgroundImage: `url("${slide.image}")`,
-                backgroundSize: "contain",
-              }}
-              role="img"
-              aria-label={slide.title}
-            />
+              className="relative aspect-[16/9] w-full overflow-hidden"
+            >
+              <img
+                src={slide.image}
+                alt={slide.title}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            </motion.div>
           </AnimatePresence>
         </div>
 
-        {/* Carousel navigation */}
         <div className="mt-5 flex items-center justify-center gap-2.5">
           {slides.map((item, index) => (
             <button
