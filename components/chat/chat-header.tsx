@@ -26,9 +26,9 @@ function PureChatHeader({
   }
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center gap-3 border-b border-white/[0.07] bg-[#09090b]/95 px-3 backdrop-blur-xl md:px-5">
+    <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center gap-3 border-b border-[#e5dac4] bg-[#fffdf8]/95 px-3 backdrop-blur-xl md:px-5">
       <Button
-        className="size-9 rounded-xl text-zinc-400 transition-colors hover:bg-white/[0.06] hover:text-zinc-100 md:hidden"
+        className="size-9 rounded-xl text-[#80602a] transition-colors hover:bg-[#eee7d8] hover:text-[#493a24] md:hidden"
         onClick={toggleSidebar}
         size="icon"
         variant="ghost"
@@ -37,7 +37,7 @@ function PureChatHeader({
       </Button>
 
       <div className="flex items-center gap-3">
-        <div className="flex size-9 items-center justify-center overflow-hidden rounded-xl border border-white/[0.09] bg-[#17171b] shadow-sm">
+        <div className="flex size-9 items-center justify-center overflow-hidden rounded-xl border border-[#dfd0b1] bg-white shadow-sm">
           <img
             src="/arch/arch-app-icon.webp"
             alt="ARCH"
@@ -46,10 +46,10 @@ function PureChatHeader({
         </div>
 
         <div className="flex flex-col">
-          <span className="text-sm font-semibold tracking-[0.14em] text-zinc-100">
+          <span className="text-sm font-bold tracking-[0.14em] text-[#302719]">
             ARCH
           </span>
-          <span className="text-[9px] font-medium tracking-[0.18em] text-zinc-500">
+          <span className="text-[9px] font-semibold tracking-[0.16em] text-[#9a8052]">
             INTELLIGENCE, REIMAGINED
           </span>
         </div>
