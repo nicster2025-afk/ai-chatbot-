@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  MessageSquareIcon,
+  LandmarkIcon,
   PanelLeftIcon,
   PenSquareIcon,
   TrashIcon,
@@ -91,12 +91,13 @@ export function AppSidebar({ user }: { user: User | undefined }) {
                 <SidebarMenuButton
                   asChild
                   className="size-8 !px-0 items-center justify-center group-data-[collapsible=icon]:group-hover/logo:opacity-0"
-                  tooltip="Chatbot"
+                  tooltip="ARCH"
                 >
                   <Link href="/" onClick={closeMobile}>
-                    <MessageSquareIcon className="size-4 text-sidebar-foreground/50" />
+                    <LandmarkIcon className="size-4 text-[#ad8234]" />
                   </Link>
                 </SidebarMenuButton>
+
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <SidebarMenuButton
@@ -111,12 +112,14 @@ export function AppSidebar({ user }: { user: User | undefined }) {
                   </TooltipContent>
                 </Tooltip>
               </div>
+
               <div className="group-data-[collapsible=icon]:hidden">
                 <SidebarTrigger className="text-sidebar-foreground/60 transition-colors duration-150 hover:text-sidebar-foreground" />
               </div>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarHeader>
+
         <SidebarContent>
           <SidebarGroup className="pt-1">
             <SidebarGroupContent>
@@ -131,6 +134,7 @@ export function AppSidebar({ user }: { user: User | undefined }) {
                     <span className="font-medium">New chat</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
+
                 {user ? (
                   <SidebarMenuItem>
                     <SidebarMenuButton
@@ -146,11 +150,14 @@ export function AppSidebar({ user }: { user: User | undefined }) {
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
+
           <SidebarHistory user={user} />
         </SidebarContent>
+
         <SidebarFooter className="border-t border-sidebar-border pt-2 pb-3">
           {user ? <SidebarUserNav user={user} /> : null}
         </SidebarFooter>
+
         <SidebarRail />
       </Sidebar>
 
@@ -166,6 +173,7 @@ export function AppSidebar({ user }: { user: User | undefined }) {
               your chats and remove them from our servers.
             </AlertDialogDescription>
           </AlertDialogHeader>
+
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction onClick={handleDeleteAll}>
