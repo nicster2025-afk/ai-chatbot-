@@ -45,13 +45,12 @@ function PureMessages({
     scrollToBottom,
     hasSentMessage,
     reset,
-  } = useMessages({
-    status,
-  });
+  } = useMessages({ status });
 
   useDataStream();
 
   const prevChatIdRef = useRef(chatId);
+
   useEffect(() => {
     if (prevChatIdRef.current !== chatId) {
       prevChatIdRef.current = chatId;
@@ -64,12 +63,13 @@ function PureMessages({
   }, [scrollToBottom]);
 
   return (
-    <div className="relative flex-1 bg-background">
+    <div className="relative flex min-h-0 flex-1 bg-background">
       {messages.length === 0 && !isLoading && (
-        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
+        <div className="absolute inset-0 z-10 flex items-center justify-center overflow-y-auto">
           <Greeting />
         </div>
       )}
+
       <div
         className={cn(
           "absolute inset-0 touch-pan-y overflow-y-auto",
@@ -83,9 +83,7 @@ function PureMessages({
             <PreviewMessage
               addToolApprovalResponse={addToolApprovalResponse}
               chatId={chatId}
-              isLoading={
-                status === "streaming" && messages.length - 1 === index
-              }
+              isLoading={status === "streaming" && messages.length - 1 === index}
               isReadonly={isReadonly}
               key={message.id}
               message={message}
@@ -116,7 +114,7 @@ function PureMessages({
 
       <button
         aria-label="Scroll to bottom"
-        className={`absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center rounded-full border border-border/50 bg-card/90 px-3.5 shadow-[var(--shadow-float)] backdrop-blur-lg transition-all duration-200 h-7 text-[10px] ${
+        className={`absolute bottom-4 left-1/2 z-20 flex h-9 -translate-x-1/2 items-center rounded-full border border-[#e2d6bd] bg-[#fffdf8]/95 px-3.5 shadow-[var(--shadow-float)] backdrop-blur-lg transition-all duration-200 ${
           isAtBottom
             ? "pointer-events-none scale-90 opacity-0"
             : "pointer-events-auto scale-100 opacity-100"
@@ -124,7 +122,7 @@ function PureMessages({
         onClick={handleScrollToBottom}
         type="button"
       >
-        <ArrowDownIcon className="size-3 text-muted-foreground" />
+        <ArrowDownIcon className="size-3.5 text-[#80602a]" />
       </button>
     </div>
   );
