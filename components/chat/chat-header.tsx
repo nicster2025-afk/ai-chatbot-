@@ -9,6 +9,24 @@ import {
   type VisibilityType,
 } from "./visibility-selector";
 
+function ArchHeaderMark() {
+  return (
+    <svg viewBox="0 0 64 64" fill="none" className="size-9">
+      <path
+        d="M10 54V30C10 17.85 19.85 8 32 8s22 9.85 22 22v24"
+        stroke="#AD8234"
+        strokeWidth="5"
+      />
+      <path
+        d="M19 54V31C19 23.82 24.82 18 32 18s13 5.82 13 13v23"
+        stroke="#D2AD63"
+        strokeWidth="3"
+      />
+      <path d="M6 54h52M6 59h52" stroke="#AD8234" strokeWidth="2" />
+    </svg>
+  );
+}
+
 function PureChatHeader({
   chatId,
   selectedVisibilityType,
@@ -24,7 +42,7 @@ function PureChatHeader({
     <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center gap-3 border-b border-[#e5dac4] bg-[#fffdf8]/95 px-3 backdrop-blur-xl md:px-5">
       {isMobile && (
         <Button
-          className="size-9 rounded-xl text-[#80602a] transition-colors hover:bg-[#eee7d8] hover:text-[#493a24]"
+          className="size-9 rounded-xl text-[#80602a] hover:bg-[#eee7d8]"
           onClick={toggleSidebar}
           size="icon"
           variant="ghost"
@@ -33,20 +51,13 @@ function PureChatHeader({
         </Button>
       )}
 
-      <div className="flex items-center gap-3">
-        <div className="flex size-9 items-center justify-center overflow-hidden rounded-xl border border-[#dfd0b1] bg-white shadow-sm">
-          <img
-            src="/arch/arch-app-icon.webp"
-            alt="ARCH"
-            className="size-full object-contain"
-          />
-        </div>
-
+      <div className="flex items-center gap-2.5">
+        <ArchHeaderMark />
         <div className="flex flex-col">
-          <span className="text-sm font-bold tracking-[0.14em] text-[#302719]">
+          <span className="font-serif text-base font-bold tracking-[0.16em] text-[#96702e]">
             ARCH
           </span>
-          <span className="text-[9px] font-semibold tracking-[0.16em] text-[#9a8052]">
+          <span className="text-[9px] font-semibold tracking-[0.15em] text-[#9a8052]">
             INTELLIGENCE, REIMAGINED
           </span>
         </div>
