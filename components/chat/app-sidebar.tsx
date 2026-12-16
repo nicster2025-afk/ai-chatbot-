@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  LandmarkIcon,
   PanelLeftIcon,
   PenSquareIcon,
   TrashIcon,
@@ -94,7 +93,11 @@ export function AppSidebar({ user }: { user: User | undefined }) {
                   tooltip="ARCH"
                 >
                   <Link href="/" onClick={closeMobile}>
-                    <LandmarkIcon className="size-4 text-[#ad8234]" />
+                   <img
+  src="/arch/arch-app-icon.webp"
+  alt="ARCH"
+  className="size-6 object-contain"
+/>
                   </Link>
                 </SidebarMenuButton>
 
