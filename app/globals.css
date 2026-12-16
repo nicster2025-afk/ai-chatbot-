@@ -1,4 +1,3 @@
-
 @import "tailwindcss";
 @import "katex/dist/katex.min.css";
 
@@ -52,17 +51,14 @@
   color-scheme: light;
   --radius: 0.9rem;
 
-  /* ARCH — Royal Ivory */
   --background: #f8f5ed;
   --foreground: #302719;
 
-  /* Surfaces */
   --card: #fffdf8;
   --card-foreground: #302719;
   --popover: #fffdf8;
   --popover-foreground: #302719;
 
-  /* Royal gold */
   --primary: #ad8234;
   --primary-foreground: #fffdf8;
 
@@ -77,19 +73,16 @@
 
   --destructive: #bd4545;
 
-  /* Borders and focus */
   --border: #e2d6bd;
   --input: #d8c9a9;
   --ring: #bd974e;
 
-  /* Charts */
   --chart-1: #ad8234;
   --chart-2: #d3b46e;
   --chart-3: #80602a;
   --chart-4: #e7d4a6;
   --chart-5: #9c9078;
 
-  /* Sidebar */
   --sidebar: #f1ecdf;
   --sidebar-foreground: #302719;
   --sidebar-primary: #ad8234;
@@ -99,7 +92,6 @@
   --sidebar-border: #ded1b6;
   --sidebar-ring: #bd974e;
 
-  /* Shadows */
   --shadow-card: 0 4px 18px rgb(80 60 25 / 7%);
   --shadow-float: 0 16px 48px rgb(80 60 25 / 12%);
   --shadow-composer: 0 4px 18px rgb(80 60 25 / 8%);
@@ -382,4 +374,23 @@ textarea:focus-visible {
 
 [data-testid="artifact"] {
   isolation: isolate;
+}
+
+/* ARCH interface finishing */
+.arch-surface {
+  background: #fffdf8;
+  border: 1px solid #e2d6bd;
+  box-shadow: var(--shadow-card);
+}
+
+.arch-gold-text {
+  color: #96702e;
+}
+
+.arch-gold-border {
+  border-color: #d8c49b;
+}
+
+.arch-image {
+  filter: sepia(0.12) saturate(0.86);
 }
