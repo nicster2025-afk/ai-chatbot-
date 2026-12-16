@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#fffdf8"/>
+      <stop offset="1" stop-color="#e9dcc1"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="1">
+      <stop stop-color="#d9b66d"/>
+      <stop offset="1" stop-color="#98702d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="500" fill="url(#bg)"/>
+  <path d="M40 500V230C40 85 157 0 300 0s260 85 260 230v270"
+        fill="none" stroke="#d8c49b" stroke-width="24" opacity=".45"/>
+  <path d="M105 500V240C105 132 190 65 300 65s195 67 195 175v260"
+        fill="none" stroke="url(#gold)" stroke-width="12" opacity=".8"/>
+  <g fill="none" stroke="#b28a43" stroke-width="3" opacity=".55">
+    <path d="M40 250h65M495 250h65M40 275h65M495 275h65"/>
+    <path d="M120 500V240M480 500V240"/>
+  </g>
+  <rect x="610" y="75" width="520" height="350" rx="24"
+        fill="#fffdf8" stroke="#d9c69f" stroke-width="3"/>
+  <g stroke="#b18a45" stroke-width="7" stroke-linecap="round" opacity=".85">
+    <path d="M675 145h120M675 190h250M675 235h190M675 280h300M675 325h220"/>
+  </g>
+  <g fill="#80602a" font-family="monospace" font-size="22">
+    <text x="675" y="115">ARCH / CODE STUDIO</text>
+    <text x="675" y="385" font-size="15">CREATE WITH INTENTION.</text>
+  </g>
+  <circle cx="1080" cy="115" r="8" fill="#b28a43"/>
+</svg>
