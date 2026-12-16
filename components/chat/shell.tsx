@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -59,6 +60,7 @@ export function ChatShell() {
   stopRef.current = stop;
 
   const prevChatIdRef = useRef(chatId);
+
   useEffect(() => {
     if (prevChatIdRef.current !== chatId) {
       prevChatIdRef.current = chatId;
@@ -87,18 +89,18 @@ export function ChatShell() {
   }, [setInput]);
 
   const handleSendEditedMessage = useCallback(async () => {
-    if (!editingMessage) {
-      return;
-    }
+    if (!editingMessage) return;
 
     const msg = editingMessage;
     setEditingMessage(null);
+
     await submitEditedMessage({
       message: msg,
       regenerate,
       setMessages,
       text: input,
     });
+
     setInput("");
   }, [editingMessage, input, regenerate, setInput, setMessages]);
 
@@ -112,10 +114,10 @@ export function ChatShell() {
 
   return (
     <>
-      <div className="flex h-dvh w-full flex-row overflow-hidden">
+      <div className="flex h-[100dvh] w-full flex-row overflow-hidden bg-background">
         <div
           className={cn(
-            "flex min-w-0 flex-col bg-sidebar transition-[width] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]",
+            "flex h-full min-h-0 min-w-0 flex-col overflow-hidden bg-sidebar transition-[width] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]",
             isArtifactVisible ? "w-[40%]" : "w-full"
           )}
         >
@@ -141,7 +143,7 @@ export function ChatShell() {
               votes={votes}
             />
 
-            <div className="sticky bottom-0 z-1 mx-auto flex w-full max-w-4xl gap-2 border-t-0 bg-background px-2 pb-3 md:px-4 md:pb-4">
+            <div className="relative z-20 mx-auto flex w-full max-w-4xl shrink-0 gap-2 border-t-0 bg-background px-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 md:px-4 md:pb-4">
               {!isReadonly && (
                 <MultimodalInput
                   attachments={attachments}
