@@ -63,9 +63,9 @@ function PureMessages({
   }, [scrollToBottom]);
 
   return (
-    <div className="relative flex min-h-0 flex-1 bg-background">
+    <div className="relative flex min-h-0 flex-1 overflow-hidden bg-background">
       {messages.length === 0 && !isLoading && (
-        <div className="absolute inset-0 z-10 flex items-center justify-center overflow-y-auto">
+        <div className="absolute inset-0 z-10 min-h-0 overflow-hidden">
           <Greeting />
         </div>
       )}
