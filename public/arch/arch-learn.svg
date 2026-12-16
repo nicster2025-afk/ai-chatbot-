@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#fffdf8"/>
+      <stop offset="1" stop-color="#e8dcc4"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="1">
+      <stop stop-color="#d8b66d"/>
+      <stop offset="1" stop-color="#98702d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="500" fill="url(#bg)"/>
+  <path d="M75 500V220C75 95 180 25 320 25s245 70 245 195v280"
+        fill="none" stroke="#d7c49e" stroke-width="24" opacity=".5"/>
+  <path d="M140 500V230C140 145 210 90 320 90s180 55 180 140v270"
+        fill="none" stroke="url(#gold)" stroke-width="12"/>
+  <g transform="translate(650 90)">
+    <path d="M0 60Q120 -5 240 60v210Q120 205 0 270Z"
+          fill="#fffdf8" stroke="#c8a45d" stroke-width="5"/>
+    <path d="M240 60Q360 -5 480 60v210Q360 205 240 270Z"
+          fill="#f5eddd" stroke="#c8a45d" stroke-width="5"/>
+    <path d="M240 60v210" stroke="#ad8234" stroke-width="5"/>
+    <g stroke="#b18a45" stroke-width="5" stroke-linecap="round">
+      <path d="M35 105h150M35 145h150M35 185h115"/>
+      <path d="M275 105h150M275 145h150M275 185h115"/>
+    </g>
+  </g>
+  <g fill="#80602a" font-family="Georgia,serif">
+    <text x="650" y="425" font-size="22" letter-spacing="7">LEARN SOMETHING NEW</text>
+  </g>
+</svg>
