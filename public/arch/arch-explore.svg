@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#fffdf8"/>
+      <stop offset="1" stop-color="#eadfc9"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="1">
+      <stop stop-color="#e0c27e"/>
+      <stop offset="1" stop-color="#9c712e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="500" fill="url(#bg)"/>
+  <path d="M100 500V210C100 85 205 20 350 20s250 65 250 190v290"
+        fill="none" stroke="#d6c29a" stroke-width="24" opacity=".5"/>
+  <path d="M165 500V220C165 135 235 85 350 85s185 50 185 135v280"
+        fill="none" stroke="url(#gold)" stroke-width="12"/>
+  <path d="M0 410h1200M0 445h1200" stroke="#d3bd91" stroke-width="3" opacity=".55"/>
+  <g fill="#fffdf8" stroke="#d9c69f" stroke-width="3">
+    <circle cx="770" cy="150" r="66"/>
+    <circle cx="960" cy="280" r="95"/>
+    <circle cx="720" cy="365" r="38"/>
+  </g>
+  <g fill="none" stroke="#ad8234" stroke-width="5">
+    <circle cx="770" cy="150" r="35"/>
+    <path d="M770 95v110M715 150h110M731 111l78 78M809 111l-78 78"/>
+    <circle cx="960" cy="280" r="55"/>
+    <path d="M960 210v140M890 280h140"/>
+  </g>
+  <g fill="#80602a" font-family="Georgia,serif">
+    <text x="675" y="70" font-size="22" letter-spacing="7">EXPLORE IDEAS</text>
+    <text x="675" y="455" font-size="18" letter-spacing="4">THINK BEYOND THE OBVIOUS</text>
+  </g>
+</svg>
