@@ -1,22 +1,12 @@
-
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 const slides = [
-  {
-    title: "Write code",
-    image: "/arch/arch-code.webp",
-  },
-  {
-    title: "Explore ideas",
-    image: "/arch/arch-explore.webp",
-  },
-  {
-    title: "Learn something",
-    image: "/arch/arch-learn.webp",
-  },
+  { title: "Write code", image: "/arch/arch-code.webp" },
+  { title: "Explore ideas", image: "/arch/arch-explore.webp" },
+  { title: "Learn something", image: "/arch/arch-learn.webp" },
 ];
 
 export const Greeting = () => {
@@ -33,13 +23,12 @@ export const Greeting = () => {
   const slide = slides[activeSlide];
 
   return (
-    <main className="relative flex min-h-[calc(100dvh-4rem)] w-full flex-col items-center overflow-hidden bg-[#f8f5ed] px-4 pb-8 pt-7 text-[#302719] sm:px-6 sm:pt-10">
+    <main className="relative flex h-full min-h-full w-full flex-col items-center overflow-hidden bg-[#f8f5ed] px-4 pb-6 pt-6 text-[#302719] sm:px-6 sm:pt-8">
       <div className="pointer-events-none absolute inset-0 opacity-40">
         <div className="absolute -left-24 top-20 size-64 rounded-full bg-[#e8d8b7]/30 blur-3xl" />
         <div className="absolute -right-24 bottom-10 size-72 rounded-full bg-[#d8c49b]/20 blur-3xl" />
       </div>
 
-      {/* Arch emblem */}
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
@@ -53,12 +42,11 @@ export const Greeting = () => {
         />
       </motion.div>
 
-      {/* Brand */}
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.08, duration: 0.4 }}
-        className="relative z-10 mt-5 flex items-center gap-2"
+        className="relative z-10 mt-4 flex items-center gap-2"
       >
         <span className="size-1.5 rounded-full bg-[#ad8234]" />
         <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#96702e]">
@@ -66,7 +54,6 @@ export const Greeting = () => {
         </span>
       </motion.div>
 
-      {/* Heading */}
       <motion.h1
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -76,7 +63,6 @@ export const Greeting = () => {
         What can I help with?
       </motion.h1>
 
-      {/* Description */}
       <motion.p
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -86,16 +72,13 @@ export const Greeting = () => {
         A smarter space to build, explore, research and bring your ideas to life.
       </motion.p>
 
-      {/* Showcase */}
       <motion.section
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.25, duration: 0.5 }}
-        className="relative z-10 mt-8 w-full max-w-[620px] sm:mt-10"
+        className="relative z-10 mt-7 w-full max-w-[620px] sm:mt-9"
       >
-        {/* Outer card */}
         <div className="rounded-[1.65rem] border border-[#dfd0b1] bg-white p-2.5 shadow-[0_14px_45px_rgba(91,67,30,0.10)] sm:rounded-[2rem] sm:p-3.5">
-          {/* Inner card */}
           <div className="relative aspect-[1.38/1] w-full overflow-hidden rounded-[1.2rem] border border-[#e8dfce] bg-[#f0ebdf] sm:aspect-[16/9] sm:rounded-[1.5rem]">
             <AnimatePresence mode="wait">
               <motion.img
@@ -106,7 +89,7 @@ export const Greeting = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.65, ease: "easeInOut" }}
-                className="absolute inset-0 size-full object-cover"
+                className="arch-image absolute inset-0 size-full object-cover"
               />
             </AnimatePresence>
 
@@ -120,7 +103,6 @@ export const Greeting = () => {
           </div>
         </div>
 
-        {/* Carousel controls */}
         <div className="mt-5 flex items-center justify-center gap-2.5">
           {slides.map((item, index) => (
             <button
