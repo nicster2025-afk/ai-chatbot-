@@ -22,13 +22,12 @@ export default function Page() {
 
   const { update: updateSession } = useSession();
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: router and updateSession are stable refs
   useEffect(() => {
     if (state.status === "failed") {
-      toast({ description: "Invalid credentials!", type: "error" });
+      toast({ description: "Invalid email or password.", type: "error" });
     } else if (state.status === "invalid_data") {
       toast({
-        description: "Failed validating your submission!",
+        description: "Please enter a valid email and password.",
         type: "error",
       });
     } else if (state.status === "success") {
@@ -36,7 +35,7 @@ export default function Page() {
       updateSession();
       router.refresh();
     }
-  }, [state.status]);
+  }, [state.status, updateSession, router]);
 
   const handleSubmit = (formData: FormData) => {
     setEmail(formData.get("email") as string);
@@ -44,23 +43,57 @@ export default function Page() {
   };
 
   return (
-    <>
-      <h1 className="text-2xl font-semibold tracking-tight">Welcome back</h1>
-      <p className="text-sm text-muted-foreground">
-        Sign in to your account to continue
-      </p>
-      <AuthForm action={handleSubmit} defaultEmail={email}>
-        <SubmitButton isSuccessful={isSuccessful}>Sign in</SubmitButton>
-        <p className="text-center text-[13px] text-muted-foreground">
-          {"No account? "}
-          <Link
-            className="text-foreground underline-offset-4 hover:underline"
-            href="/register"
-          >
-            Sign up
-          </Link>
+    <div className="flex flex-col gap-7">
+      <div>
+        <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-[#a17b39]">
+          Welcome back
         </p>
-      </AuthForm>
-    </>
+        <h1 className="text-3xl font-semibold tracking-tight text-[#302a20] sm:text-4xl">
+          Sign in to ARCH
+        </h1>
+        <p className="mt-3 text-sm leading-6 text-[#817765]">
+          Pick up where you left off. Your workspace is waiting.
+        </p>
+      </div>
+
+      <div className="rounded-3xl border border-[#e8dfce] bg-white p-6 shadow-[0_15px_45px_rgba(80,62,31,0.06)] sm:p-8">
+        <AuthForm action={handleSubmit} defaultEmail={email}>
+          <div className="pt-2">
+            <SubmitButton isSuccessful={isSuccessful}>
+              Sign in to your account
+            </SubmitButton>
+          </div>
+
+          <div className="relative py-2">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full border-t border-[#eee7da]" />
+            </div>
+            <div className="relative flex justify-center">
+              <span className="bg-white px-3 text-xs text-[#a09480]">
+                NEW TO ARCH?
+              </span>
+            </div>
+          </div>
+
+          <p className="text-center text-sm text-[#817765]">
+            Don't have an account?{" "}
+            <Link
+              className="font-semibold text-[#9b762f] hover:underline"
+              href="/register"
+            >
+              Create one
+            </Link>
+          </p>
+        </AuthForm>
+      </div>
+
+      <p className="text-center text-xs leading-5 text-[#a09480]">
+        By signing in, you agree to use ARCH responsibly and follow our{" "}
+        <Link href="/terms" className="underline hover:text-[#9b762f]">
+          Terms
+        </Link>
+        .
+      </p>
+    </div>
   );
 }
