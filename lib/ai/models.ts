@@ -1,9 +1,8 @@
 
-export const DEFAULT_CHAT_MODEL = "moonshotai/kimi-k2.5";
+export const DEFAULT_CHAT_MODEL = "openai/gpt-6.3-astra";
 
 export const titleModel = {
-  description: "Fast model for title generation",
-  gatewayOrder: ["fireworks", "bedrock"],
+  description: "ARCH's title generation model",
   id: "moonshotai/kimi-k2.5",
   name: "ARCH Kimi",
   provider: "moonshotai",
@@ -26,41 +25,76 @@ export type ChatModel = {
 
 export const chatModels: ChatModel[] = [
   {
-    description: "Balanced intelligence for everyday coding and problem-solving.",
-    gatewayOrder: ["bedrock", "deepinfra"],
+    id: "openai/gpt-6.3-astra",
+    name: "ARCH Astra",
+    provider: "openai",
+    description:
+      "Frontier intelligence for complex reasoning, difficult problems and ambitious projects.",
+  },
+  {
+    id: "anthropic/claude-opus-5.5",
+    name: "ARCH Muse",
+    provider: "anthropic",
+    description:
+      "Deep analysis, sophisticated writing and complex creative work.",
+  },
+  {
+    id: "anthropic/claude-sonnet-5",
+    name: "ARCH Sage",
+    provider: "anthropic",
+    description:
+      "A balanced assistant for research, coding, writing and everyday work.",
+  },
+  {
+    id: "google/gemini-3.8-flash-lite",
+    name: "ARCH Nova",
+    provider: "google",
+    description:
+      "Quick, efficient assistance for everyday questions and tasks.",
+  },
+  {
+    id: "spacexai/grok-4.6",
+    name: "ARCH Orbit",
+    provider: "spacexai",
+    description:
+      "A versatile model for exploring ideas and solving problems.",
+  },
+  {
     id: "deepseek/deepseek-v3.2",
     name: "ARCH DeepSeek",
     provider: "deepseek",
+    description:
+      "Strong coding, structured reasoning and technical problem-solving.",
   },
   {
-    description: "Our flagship all-rounder for complex tasks and creative work.",
-    gatewayOrder: ["fireworks", "bedrock"],
     id: "moonshotai/kimi-k2.5",
     name: "ARCH Kimi",
     provider: "moonshotai",
+    description:
+      "A capable all-rounder for long tasks, research and creative work.",
   },
   {
-    description: "Lightweight reasoning for quick questions and simpler code.",
-    gatewayOrder: ["groq", "bedrock"],
     id: "openai/gpt-oss-20b",
     name: "ARCH Swift",
     provider: "openai",
+    description:
+      "Lightweight intelligence for quick questions and simpler coding tasks.",
     reasoningEffort: "low",
   },
   {
-    description: "A larger open model for demanding reasoning and coding tasks.",
-    gatewayOrder: ["fireworks", "bedrock"],
     id: "openai/gpt-oss-120b",
     name: "ARCH Titan",
     provider: "openai",
+    description:
+      "A larger open model for demanding reasoning and technical work.",
     reasoningEffort: "low",
   },
   {
-    description: "Fast responses for everyday questions and quick assistance.",
-    gatewayOrder: ["xai"],
     id: "xai/grok-4.1-fast-non-reasoning",
     name: "ARCH Flash",
     provider: "xai",
+    description:
+      "Fast responses when speed matters most.",
   },
 ];
 
@@ -70,37 +104,45 @@ export async function getCapabilities(): Promise<
   const results = await Promise.all(
     chatModels.map(async (model) => {
       try {
-        const res = await fetch(
+        const response = await fetch(
           `https://ai-gateway.vercel.sh/v1/models/${model.id}/endpoints`,
           { next: { revalidate: 86_400 } }
         );
 
-        if (!res.ok) {
-          return [model.id, { reasoning: false, tools: false, vision: false }];
+        if (!response.ok) {
+          return [
+            model.id,
+            { reasoning: false, tools: false, vision: false },
+          ];
         }
 
-        const json = await res.json();
+        const json = await response.json();
         const endpoints = json.data?.endpoints ?? [];
-        const params = new Set(
+
+        const parameters = new Set(
           endpoints.flatMap(
-            (e: { supported_parameters?: string[] }) =>
-              e.supported_parameters ?? []
+            (endpoint: { supported_parameters?: string[] }) =>
+              endpoint.supported_parameters ?? []
           )
         );
-        const inputModalities = new Set(
+
+        const modalities = new Set(
           json.data?.architecture?.input_modalities ?? []
         );
 
         return [
           model.id,
           {
-            reasoning: params.has("reasoning"),
-            tools: params.has("tools"),
-            vision: inputModalities.has("image"),
+            reasoning: parameters.has("reasoning"),
+            tools: parameters.has("tools"),
+            vision: modalities.has("image"),
           },
         ];
       } catch {
-        return [model.id, { reasoning: false, tools: false, vision: false }];
+        return [
+          model.id,
+          { reasoning: false, tools: false, vision: false },
+        ];
       }
     })
   );
@@ -125,26 +167,27 @@ export async function getAllGatewayModels(): Promise<
   GatewayModelWithCapabilities[]
 > {
   try {
-    const res = await fetch("https://ai-gateway.vercel.sh/v1/models", {
+    const response = await fetch("https://ai-gateway.vercel.sh/v1/models", {
       next: { revalidate: 86_400 },
     });
 
-    if (!res.ok) return [];
+    if (!response.ok) return [];
 
-    const json = await res.json();
+    const json = await response.json();
 
     return (json.data ?? [])
-      .filter((m: GatewayModel) => m.type === "language")
-      .map((m: GatewayModel) => ({
+      .filter((model: GatewayModel) => model.type === "language")
+      .map((model: GatewayModel) => ({
+        id: model.id,
+        name: model.name,
+        provider: model.id.split("/")[0],
+        description:
+          "Additional language model listed in the ARCH model catalogue.",
         capabilities: {
-          reasoning: m.tags?.includes("reasoning") ?? false,
-          tools: m.tags?.includes("tool-use") ?? false,
-          vision: m.tags?.includes("vision") ?? false,
+          reasoning: model.tags?.includes("reasoning") ?? false,
+          tools: model.tags?.includes("tool-use") ?? false,
+          vision: model.tags?.includes("vision") ?? false,
         },
-        description: "Additional model available through the ARCH catalogue.",
-        id: m.id,
-        name: m.name,
-        provider: m.id.split("/")[0],
       }));
   } catch {
     return [];
@@ -155,15 +198,18 @@ export function getActiveModels(): ChatModel[] {
   return chatModels;
 }
 
-export const allowedModelIds = new Set(chatModels.map((m) => m.id));
+export const allowedModelIds = new Set(
+  chatModels.map((model) => model.id)
+);
 
 export const modelsByProvider = chatModels.reduce(
-  (acc, model) => {
-    if (!acc[model.provider]) {
-      acc[model.provider] = [];
+  (result, model) => {
+    if (!result[model.provider]) {
+      result[model.provider] = [];
     }
-    acc[model.provider].push(model);
-    return acc;
+
+    result[model.provider].push(model);
+    return result;
   },
   {} as Record<string, ChatModel[]>
 );
@@ -181,21 +227,17 @@ type GatewayEndpoint = {
   };
 };
 
-const PROVIDER_IMPACTED_UPTIME_THRESHOLD = 99;
-const PROVIDER_IMPACTED_P50_MS = 10_000;
-const PROVIDER_IMPACTED_P95_MS = 30_000;
-
 function isEndpointImpacted(endpoint: GatewayEndpoint) {
   return (
     (endpoint.status !== undefined && endpoint.status !== 0) ||
     (endpoint.uptime_last_15m !== undefined &&
-      endpoint.uptime_last_15m < PROVIDER_IMPACTED_UPTIME_THRESHOLD) ||
+      endpoint.uptime_last_15m < 99) ||
     (endpoint.uptime_last_1h !== undefined &&
-      endpoint.uptime_last_1h < PROVIDER_IMPACTED_UPTIME_THRESHOLD) ||
+      endpoint.uptime_last_1h < 99) ||
     (endpoint.latency_last_1h?.p50 !== undefined &&
-      endpoint.latency_last_1h.p50 > PROVIDER_IMPACTED_P50_MS) ||
+      endpoint.latency_last_1h.p50 > 10_000) ||
     (endpoint.latency_last_1h?.p95 !== undefined &&
-      endpoint.latency_last_1h.p95 > PROVIDER_IMPACTED_P95_MS)
+      endpoint.latency_last_1h.p95 > 30_000)
   );
 }
 
@@ -207,14 +249,14 @@ export async function getModelAvailability(
   if (!model) return "unknown";
 
   try {
-    const res = await fetch(
+    const response = await fetch(
       `https://ai-gateway.vercel.sh/v1/models/${model.id}/endpoints`,
       { next: { revalidate: 60 } }
     );
 
-    if (!res.ok) return "unknown";
+    if (!response.ok) return "unknown";
 
-    const json = await res.json();
+    const json = await response.json();
     const endpoints = (json.data?.endpoints ?? []) as GatewayEndpoint[];
 
     if (endpoints.length === 0) return "unknown";
