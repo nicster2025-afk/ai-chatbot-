@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 
@@ -72,6 +73,7 @@ export default function PrivacyPage() {
             ARCH
           </span>
         </Link>
+
         <Link
           href="/welcome"
           className="rounded-full border border-[#dfd2b9] px-5 py-2.5 text-sm font-semibold text-[#806333] transition hover:bg-[#f1eadc]"
@@ -84,9 +86,11 @@ export default function PrivacyPage() {
         <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#a17b39]">
           ARCH · Legal
         </p>
+
         <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
           Privacy Policy
         </h1>
+
         <p className="mt-4 text-sm text-[#8c806d]">
           Last updated: December 17, 2026
         </p>
@@ -109,6 +113,7 @@ export default function PrivacyPage() {
               <h2 className="text-xl font-semibold text-[#403624]">
                 {section.title}
               </h2>
+
               <div className="mt-3 space-y-3">
                 {section.content.map((paragraph) => (
                   <p
@@ -130,7 +135,7 @@ export default function PrivacyPage() {
       </article>
 
       <footer className="border-t border-[#e8dfce] px-6 py-6 text-center text-xs text-[#928673]">
-        © {new Date().getFullYear()} ARCH AI.
+        © 2026 ARCH AI.
         <span className="mx-3">·</span>
         <Link href="/terms" className="hover:text-[#9b762f]">
           Terms of Service
