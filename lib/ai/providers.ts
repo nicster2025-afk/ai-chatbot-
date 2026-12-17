@@ -10,6 +10,7 @@ export const myProvider = isTestEnvironment
         chatModel,
         titleModel: mockTitleModel,
       } = require("./models.mock");
+
       return customProvider({
         languageModels: {
           "chat-model": chatModel,
@@ -19,7 +20,6 @@ export const myProvider = isTestEnvironment
     })()
   : null;
 
-// These models will use Groq directly.
 const groqModelIds = new Set([
   "openai/gpt-oss-20b",
   "openai/gpt-oss-120b",
@@ -34,7 +34,6 @@ export function getLanguageModel(modelId: string) {
     return groq(modelId);
   }
 
-  // All other models continue using Vercel AI Gateway.
   return gateway.languageModel(modelId);
 }
 
