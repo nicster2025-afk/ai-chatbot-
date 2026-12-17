@@ -26,7 +26,7 @@ import { Weather } from "./weather";
 function ArchThinkingMark() {
   return (
     <div className="relative flex size-8 shrink-0 items-center justify-center">
-      <div className="absolute inset-0 rounded-xl border border-[#d8c49b] bg-[#fffaf0] shadow-[0_3px_12px_rgba(120,91,42,0.09)] animate-pulse" />
+      <div className="absolute inset-0 animate-pulse rounded-xl border border-[#d8c49b] bg-[#fffaf0] shadow-[0_3px_12px_rgba(120,91,42,0.09)]" />
 
       <svg
         viewBox="0 0 48 48"
@@ -61,12 +61,10 @@ function WaitingText() {
   const waitingText = waitingStatus?.message ?? "ARCH is thinking...";
 
   return (
-    <div className="flex min-h-8 min-w-0 items-center gap-3 text-[13px] leading-[1.65]">
-      <ArchThinkingMark />
-
+    <div className="flex min-h-8 min-w-0 flex-1 items-center">
       <Shimmer
         as="span"
-        className="font-medium whitespace-normal break-words text-[#96702e]"
+        className="font-medium whitespace-normal break-words text-[13px] leading-[1.65] text-[#96702e]"
         duration={1.5}
       >
         {waitingText}
