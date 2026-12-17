@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -48,15 +49,17 @@ export default function Page() {
         <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-[#a17b39]">
           Welcome back
         </p>
+
         <h1 className="text-3xl font-semibold tracking-tight text-[#302a20] sm:text-4xl">
           Sign in to ARCH
         </h1>
-        <p className="mt-3 text-sm leading-6 text-[#817765]">
+
+        <p className="mt-3 text-sm leading-7 text-[#817765] sm:text-base">
           Pick up where you left off. Your workspace is waiting.
         </p>
       </div>
 
-      <div className="rounded-3xl border border-[#e8dfce] bg-white p-6 shadow-[0_15px_45px_rgba(80,62,31,0.06)] sm:p-8">
+      <div className="rounded-3xl border border-[#e8dfce] bg-white p-5 shadow-[0_15px_45px_rgba(80,62,31,0.06)] sm:p-8">
         <AuthForm action={handleSubmit} defaultEmail={email}>
           <div className="pt-2">
             <SubmitButton isSuccessful={isSuccessful}>
@@ -64,10 +67,11 @@ export default function Page() {
             </SubmitButton>
           </div>
 
-          <div className="relative py-2">
+          <div className="relative py-3">
             <div className="absolute inset-0 flex items-center">
               <div className="w-full border-t border-[#eee7da]" />
             </div>
+
             <div className="relative flex justify-center">
               <span className="bg-white px-3 text-xs text-[#a09480]">
                 NEW TO ARCH?
@@ -75,7 +79,7 @@ export default function Page() {
             </div>
           </div>
 
-          <p className="text-center text-sm text-[#817765]">
+          <p className="text-center text-sm leading-6 text-[#817765]">
             Don't have an account?{" "}
             <Link
               className="font-semibold text-[#9b762f] hover:underline"
@@ -87,7 +91,7 @@ export default function Page() {
         </AuthForm>
       </div>
 
-      <p className="text-center text-xs leading-5 text-[#a09480]">
+      <p className="text-center text-xs leading-6 text-[#a09480]">
         By signing in, you agree to use ARCH responsibly and follow our{" "}
         <Link href="/terms" className="underline hover:text-[#9b762f]">
           Terms
