@@ -1,4 +1,3 @@
-
 import { groq } from "@ai-sdk/groq";
 import { customProvider, gateway } from "ai";
 import { isTestEnvironment } from "../constants";
@@ -42,5 +41,5 @@ export function getTitleModel() {
     return myProvider.languageModel("title-model");
   }
 
-  return gateway.languageModel(titleModel.id);
+  return getLanguageModel(titleModel.id);
 }
