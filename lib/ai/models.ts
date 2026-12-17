@@ -1,13 +1,4 @@
 
-export const DEFAULT_CHAT_MODEL = "openai/gpt-6.3-astra";
-
-export const titleModel: ChatModel = {
-  description: "ARCH's title generation model",
-  id: "moonshotai/kimi-k2.5",
-  name: "ARCH Kimi",
-  provider: "moonshotai",
-};
-
 export type ModelCapabilities = {
   tools: boolean;
   vision: boolean;
@@ -23,63 +14,29 @@ export type ChatModel = {
   reasoningEffort?: "none" | "minimal" | "low" | "medium" | "high";
 };
 
+export const DEFAULT_CHAT_MODEL = "moonshotai/kimi-k2.5";
+
+export const titleModel: ChatModel = {
+  id: "moonshotai/kimi-k2.5",
+  name: "ARCH Kimi",
+  provider: "moonshotai",
+  description: "ARCH title generation",
+};
+
 export const chatModels: ChatModel[] = [
   {
-    id: "openai/gpt-6.3-astra",
+    id: "moonshotai/kimi-k2.5",
     name: "ARCH Astra",
-    provider: "openai",
+    provider: "moonshotai",
     description:
-      "Frontier intelligence for complex reasoning, difficult problems and ambitious projects.",
-  },
-  {
-    id: "anthropic/claude-opus-5.5",
-    name: "ARCH Muse",
-    provider: "anthropic",
-    description:
-      "Deep analysis, sophisticated writing and complex creative work.",
-  },
-  {
-    id: "anthropic/claude-sonnet-5",
-    name: "ARCH Sage",
-    provider: "anthropic",
-    description:
-      "A balanced assistant for research, coding, writing and everyday work.",
-  },
-  {
-    id: "google/gemini-3.8-flash-lite",
-    name: "ARCH Nova",
-    provider: "google",
-    description:
-      "Quick, efficient assistance for everyday questions and tasks.",
-  },
-  {
-    id: "spacexai/grok-4.6",
-    name: "ARCH Orbit",
-    provider: "spacexai",
-    description:
-      "A versatile model for exploring ideas and solving problems.",
+      "A versatile assistant for complex tasks, research, writing and coding.",
   },
   {
     id: "deepseek/deepseek-v3.2",
     name: "ARCH DeepSeek",
     provider: "deepseek",
     description:
-      "Strong coding, structured reasoning and technical problem-solving.",
-  },
-  {
-    id: "moonshotai/kimi-k2.5",
-    name: "ARCH Kimi",
-    provider: "moonshotai",
-    description:
-      "A capable all-rounder for long tasks, research and creative work.",
-  },
-  {
-    id: "openai/gpt-oss-20b",
-    name: "ARCH Swift",
-    provider: "openai",
-    description:
-      "Lightweight intelligence for quick questions and simpler coding tasks.",
-    reasoningEffort: "low",
+      "Technical problem-solving, coding and structured reasoning.",
   },
   {
     id: "openai/gpt-oss-120b",
@@ -87,14 +44,20 @@ export const chatModels: ChatModel[] = [
     provider: "openai",
     description:
       "A larger open model for demanding reasoning and technical work.",
-    reasoningEffort: "low",
+  },
+  {
+    id: "openai/gpt-oss-20b",
+    name: "ARCH Swift",
+    provider: "openai",
+    description:
+      "Lightweight assistance for quick questions and everyday coding.",
   },
   {
     id: "xai/grok-4.1-fast-non-reasoning",
     name: "ARCH Flash",
     provider: "xai",
     description:
-      "Fast responses when speed matters most.",
+      "Fast responses for everyday questions and quick tasks.",
   },
 ];
 
@@ -106,7 +69,7 @@ export async function getCapabilities(): Promise<
       try {
         const response = await fetch(
           `https://ai-gateway.vercel.sh/v1/models/${model.id}/endpoints`,
-          { next: { revalidate: 86_400 } }
+          { next: { revalidate: 3600 } }
         );
 
         if (!response.ok) {
@@ -168,7 +131,7 @@ export async function getAllGatewayModels(): Promise<
 > {
   try {
     const response = await fetch("https://ai-gateway.vercel.sh/v1/models", {
-      next: { revalidate: 86_400 },
+      next: { revalidate: 3600 },
     });
 
     if (!response.ok) return [];
@@ -181,8 +144,7 @@ export async function getAllGatewayModels(): Promise<
         id: model.id,
         name: model.name,
         provider: model.id.split("/")[0],
-        description:
-          "Additional language model listed in the ARCH model catalogue.",
+        description: "Additional model in the ARCH catalogue.",
         capabilities: {
           reasoning: model.tags?.includes("reasoning") ?? false,
           tools: model.tags?.includes("tool-use") ?? false,
@@ -235,9 +197,9 @@ function isEndpointImpacted(endpoint: GatewayEndpoint) {
     (endpoint.uptime_last_1h !== undefined &&
       endpoint.uptime_last_1h < 99) ||
     (endpoint.latency_last_1h?.p50 !== undefined &&
-      endpoint.latency_last_1h.p50 > 10_000) ||
+      endpoint.latency_last_1h.p50 > 10000) ||
     (endpoint.latency_last_1h?.p95 !== undefined &&
-      endpoint.latency_last_1h.p95 > 30_000)
+      endpoint.latency_last_1h.p95 > 30000)
   );
 }
 
