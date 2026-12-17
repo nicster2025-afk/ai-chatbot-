@@ -1,3 +1,4 @@
+
 import "server-only";
 
 import { generateText, type UIMessage } from "ai";
@@ -16,11 +17,21 @@ export async function generateTitleFromUserMessage({
   const { text } = await generateText({
     instructions: titlePrompt,
     model: getTitleModel(),
-    prompt: getTextFromMessage(message).slice(0, MAX_TITLE_PROMPT_LENGTH),
-    providerOptions: {
-      gateway: { order: titleModel.gatewayOrder },
-    },
+    prompt: getTextFromMessage(message).slice(
+      0,
+      MAX_TITLE_PROMPT_LENGTH
+    ),
+    ...(titleModel.gatewayOrder?.length
+      ? {
+          providerOptions: {
+            gateway: {
+              order: titleModel.gatewayOrder,
+            },
+          },
+        }
+      : {}),
   });
+
   return text
     .replace(/^[#*"\s]+/, "")
     .replace(/["]+$/, "")
