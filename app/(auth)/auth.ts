@@ -2,8 +2,10 @@ import { compare } from "bcrypt-ts";
 import NextAuth, { type DefaultSession } from "next-auth";
 import type { DefaultJWT } from "next-auth/jwt";
 import Credentials from "next-auth/providers/credentials";
+import Google from "next-auth/providers/google";
 import { DUMMY_PASSWORD } from "@/lib/constants";
 import { createGuestUser, getUser } from "@/lib/db/queries";
+import { getOrCreateGoogleUser } from "@/lib/db/oauth-users";
 import { authConfig } from "./auth.config";
 
 export type UserType = "guest" | "regular";
@@ -19,7 +21,7 @@ declare module "next-auth" {
   interface User {
     email?: string | null;
     id?: string;
-    type: UserType;
+    type?: UserType;
   }
 }
 
@@ -38,10 +40,19 @@ export const {
 } = NextAuth({
   ...authConfig,
   callbacks: {
-    jwt({ token, user }) {
-      if (user) {
+    async jwt({ token, user, account }) {
+      if (account?.provider === "google" && user?.email) {
+        const databaseUser = await getOrCreateGoogleUser({
+          email: user.email,
+          image: user.image,
+          name: user.name,
+        });
+
+        token.id = databaseUser.id;
+        token.type = "regular";
+      } else if (user) {
         token.id = user.id as string;
-        token.type = user.type;
+        token.type = user.type ?? "regular";
       }
 
       return token;
@@ -49,13 +60,14 @@ export const {
     session({ session, token }) {
       if (session.user) {
         session.user.id = token.id;
-        session.user.type = token.type;
+        session.user.type = token.type ?? "regular";
       }
 
       return session;
     },
   },
   providers: [
+    Google,
     Credentials({
       async authorize(credentials) {
         const email = String(credentials.email ?? "");
@@ -67,20 +79,21 @@ export const {
           return null;
         }
 
-        const [user] = users;
+        const [existingUser] = users;
 
-        if (!user.password) {
+        if (!existingUser.password) {
           await compare(password, DUMMY_PASSWORD);
           return null;
         }
 
-        const passwordsMatch = await compare(password, user.password);
+        const passwordsMatch = await compare(
+          password,
+          existingUser.password
+        );
 
-        if (!passwordsMatch) {
-          return null;
-        }
+        if (!passwordsMatch) return null;
 
-        return { ...user, type: "regular" };
+        return { ...existingUser, type: "regular" };
       },
       credentials: {
         email: { label: "Email", type: "email" },
