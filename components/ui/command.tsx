@@ -68,14 +68,15 @@ function CommandInput({
   return (
     <div
       data-slot="command-input-wrapper"
-      className="px-3 pt-3 pb-2"
+      className="border-0 px-3 pt-3 pb-2 outline-none ring-0"
     >
-      <div className="flex h-10 items-center gap-2 rounded-full border border-[#dfd0b1] bg-[#fffaf0] px-4 transition-colors focus-within:border-[#ad8234]">
+      <div className="flex h-11 items-center gap-2 rounded-full border border-[#dfd0b1] bg-[#fffaf0] px-4 transition-colors focus-within:border-[#ad8234] focus-within:outline-none focus-within:ring-0">
         <SearchIcon className="size-4 shrink-0 text-[#a18b62]" />
+
         <CommandPrimitive.Input
           data-slot="command-input"
           className={cn(
-            "h-full w-full bg-transparent text-sm text-[#302719] outline-none placeholder:text-[#a39780] disabled:cursor-not-allowed disabled:opacity-50",
+            "!outline-none !ring-0 focus:!outline-none focus-visible:!outline-none focus-visible:!ring-0 h-full w-full border-0 bg-transparent text-sm text-[#302719] placeholder:text-[#a39780] disabled:cursor-not-allowed disabled:opacity-50",
             className
           )}
           {...props}
