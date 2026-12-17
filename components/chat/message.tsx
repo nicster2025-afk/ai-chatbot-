@@ -1,4 +1,6 @@
+
 "use client";
+
 import type { UseChatHelpers } from "@ai-sdk/react";
 import { useCallback } from "react";
 import type { Vote } from "@/lib/db/schema";
@@ -16,22 +18,56 @@ import {
 import { useDataStream } from "./data-stream-provider";
 import { DocumentToolResult } from "./document";
 import { DocumentPreview } from "./document-preview";
-import { SparklesIcon } from "./icons";
 import { MessageActions } from "./message-actions";
 import { MessageReasoning } from "./message-reasoning";
 import { PreviewAttachment } from "./preview-attachment";
 import { Weather } from "./weather";
 
+function ArchThinkingMark() {
+  return (
+    <div className="relative flex size-8 shrink-0 items-center justify-center">
+      <div className="absolute inset-0 rounded-xl border border-[#d8c49b] bg-[#fffaf0] shadow-[0_3px_12px_rgba(120,91,42,0.09)] animate-pulse" />
+
+      <svg
+        viewBox="0 0 48 48"
+        fill="none"
+        className="relative z-10 size-5 animate-pulse"
+        aria-label="ARCH is thinking"
+      >
+        <path
+          d="M8 42V21C8 12.16 15.16 5 24 5C32.84 5 40 12.16 40 21V42"
+          stroke="#A9823D"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+        />
+        <path
+          d="M15 42V22C15 17.03 19.03 13 24 13C28.97 13 33 17.03 33 22V42"
+          stroke="#C5A66C"
+          strokeWidth="2.5"
+        />
+        <path
+          d="M5 42H43"
+          stroke="#A9823D"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+        />
+      </svg>
+    </div>
+  );
+}
+
 function WaitingText() {
   const { waitingStatus } = useDataStream();
-  const waitingText = waitingStatus?.message ?? "Waiting...";
+  const waitingText = waitingStatus?.message ?? "ARCH is thinking...";
 
   return (
-    <div className="flex min-h-[calc(13px*1.65)] min-w-0 items-center text-[13px] leading-[1.65]">
+    <div className="flex min-h-8 min-w-0 items-center gap-3 text-[13px] leading-[1.65]">
+      <ArchThinkingMark />
+
       <Shimmer
         as="span"
-        className="font-medium whitespace-normal break-words"
-        duration={1}
+        className="font-medium whitespace-normal break-words text-[#96702e]"
+        duration={1.5}
       >
         {waitingText}
       </Shimmer>
@@ -121,12 +157,13 @@ const PurePreviewMessage = ({
         part.text?.trim().length > 0) ||
       part.type.startsWith("tool-")
   );
+
   const isThinking = isAssistant && isLoading && !hasAnyContent;
 
   const attachments = attachmentsFromMessage.length > 0 && (
     <div
       className="flex flex-row justify-end gap-2"
-      data-testid={"message-attachments"}
+      data-testid="message-attachments"
     >
       {attachmentsFromMessage.map((attachment) => (
         <PreviewAttachment
@@ -377,12 +414,11 @@ const PurePreviewMessage = ({
         )}
       >
         {isAssistant && (
-          <div className="flex h-[calc(13px*1.65)] shrink-0 items-center">
-            <div className="flex size-7 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground ring-1 ring-border/50">
-              <SparklesIcon size={13} />
-            </div>
+          <div className="flex h-8 shrink-0 items-center">
+            <ArchThinkingMark />
           </div>
         )}
+
         {isAssistant ? (
           <div className="flex min-w-0 flex-1 flex-col gap-2">{content}</div>
         ) : (
@@ -402,12 +438,9 @@ export const ThinkingMessage = () => (
     data-testid="message-assistant-loading"
   >
     <div className="flex items-start gap-3">
-      <div className="flex h-[calc(13px*1.65)] shrink-0 items-center">
-        <div className="flex size-7 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground ring-1 ring-border/50">
-          <SparklesIcon size={13} />
-        </div>
+      <div className="flex h-8 shrink-0 items-center">
+        <ArchThinkingMark />
       </div>
-
       <WaitingText />
     </div>
   </div>
