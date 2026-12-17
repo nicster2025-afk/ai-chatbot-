@@ -1,7 +1,7 @@
 
 export const DEFAULT_CHAT_MODEL = "openai/gpt-6.3-astra";
 
-export const titleModel = {
+export const titleModel: ChatModel = {
   description: "ARCH's title generation model",
   id: "moonshotai/kimi-k2.5",
   name: "ARCH Kimi",
