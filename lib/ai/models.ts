@@ -1,10 +1,11 @@
+
 export const DEFAULT_CHAT_MODEL = "moonshotai/kimi-k2.5";
 
 export const titleModel = {
   description: "Fast model for title generation",
   gatewayOrder: ["fireworks", "bedrock"],
   id: "moonshotai/kimi-k2.5",
-  name: "Kimi K2.5",
+  name: "ARCH Kimi",
   provider: "moonshotai",
 };
 
@@ -25,40 +26,40 @@ export type ChatModel = {
 
 export const chatModels: ChatModel[] = [
   {
-    description: "Fast and capable model with tool use",
+    description: "Balanced intelligence for everyday coding and problem-solving.",
     gatewayOrder: ["bedrock", "deepinfra"],
     id: "deepseek/deepseek-v3.2",
-    name: "DeepSeek V3.2",
+    name: "ARCH DeepSeek",
     provider: "deepseek",
   },
   {
-    description: "Moonshot AI flagship model",
+    description: "Our flagship all-rounder for complex tasks and creative work.",
     gatewayOrder: ["fireworks", "bedrock"],
     id: "moonshotai/kimi-k2.5",
-    name: "Kimi K2.5",
+    name: "ARCH Kimi",
     provider: "moonshotai",
   },
   {
-    description: "Compact reasoning model",
+    description: "Lightweight reasoning for quick questions and simpler code.",
     gatewayOrder: ["groq", "bedrock"],
     id: "openai/gpt-oss-20b",
-    name: "GPT OSS 20B",
+    name: "ARCH Swift",
     provider: "openai",
     reasoningEffort: "low",
   },
   {
-    description: "Open-source 120B parameter model",
+    description: "A larger open model for demanding reasoning and coding tasks.",
     gatewayOrder: ["fireworks", "bedrock"],
     id: "openai/gpt-oss-120b",
-    name: "GPT OSS 120B",
+    name: "ARCH Titan",
     provider: "openai",
     reasoningEffort: "low",
   },
   {
-    description: "Fast non-reasoning model with tool use",
+    description: "Fast responses for everyday questions and quick assistance.",
     gatewayOrder: ["xai"],
     id: "xai/grok-4.1-fast-non-reasoning",
-    name: "Grok 4.1 Fast",
+    name: "ARCH Flash",
     provider: "xai",
   },
 ];
@@ -73,6 +74,7 @@ export async function getCapabilities(): Promise<
           `https://ai-gateway.vercel.sh/v1/models/${model.id}/endpoints`,
           { next: { revalidate: 86_400 } }
         );
+
         if (!res.ok) {
           return [model.id, { reasoning: false, tools: false, vision: false }];
         }
@@ -126,11 +128,11 @@ export async function getAllGatewayModels(): Promise<
     const res = await fetch("https://ai-gateway.vercel.sh/v1/models", {
       next: { revalidate: 86_400 },
     });
-    if (!res.ok) {
-      return [];
-    }
+
+    if (!res.ok) return [];
 
     const json = await res.json();
+
     return (json.data ?? [])
       .filter((m: GatewayModel) => m.type === "language")
       .map((m: GatewayModel) => ({
@@ -139,7 +141,7 @@ export async function getAllGatewayModels(): Promise<
           tools: m.tags?.includes("tool-use") ?? false,
           vision: m.tags?.includes("vision") ?? false,
         },
-        description: "",
+        description: "Additional model available through the ARCH catalogue.",
         id: m.id,
         name: m.name,
         provider: m.id.split("/")[0],
@@ -202,25 +204,20 @@ export async function getModelAvailability(
 ): Promise<ModelAvailability> {
   const model = chatModels.find((item) => item.id === modelId);
 
-  if (!model) {
-    return "unknown";
-  }
+  if (!model) return "unknown";
 
   try {
     const res = await fetch(
       `https://ai-gateway.vercel.sh/v1/models/${model.id}/endpoints`,
       { next: { revalidate: 60 } }
     );
-    if (!res.ok) {
-      return "unknown";
-    }
+
+    if (!res.ok) return "unknown";
 
     const json = await res.json();
     const endpoints = (json.data?.endpoints ?? []) as GatewayEndpoint[];
 
-    if (endpoints.length === 0) {
-      return "unknown";
-    }
+    if (endpoints.length === 0) return "unknown";
 
     return endpoints.some(isEndpointImpacted) ? "impacted" : "healthy";
   } catch {
