@@ -1,3 +1,4 @@
+
 import { geolocation, ipAddress } from "@vercel/functions";
 import {
   convertToModelMessages,
@@ -295,12 +296,20 @@ export async function POST(request: Request) {
             stopWaitingStatus();
           },
           providerOptions: {
-            ...(modelConfig?.gatewayOrder && {
-              gateway: { order: modelConfig.gatewayOrder },
-            }),
-            ...(modelConfig?.reasoningEffort && {
-              openai: { reasoningEffort: modelConfig.reasoningEffort },
-            }),
+            ...(modelConfig?.gatewayOrder?.length
+              ? {
+                  gateway: {
+                    order: modelConfig.gatewayOrder,
+                  },
+                }
+              : {}),
+            ...(modelConfig?.reasoningEffort
+              ? {
+                  openai: {
+                    reasoningEffort: modelConfig.reasoningEffort,
+                  },
+                }
+              : {}),
           },
           stopWhen: isStepCount(5),
           telemetry: {
