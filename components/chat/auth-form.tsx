@@ -1,5 +1,5 @@
 import Form from "next/form";
-
+import { GoogleSignInButton } from "@/components/chat/google-sign-in-button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
 
@@ -16,6 +16,19 @@ export function AuthForm({
 }) {
   return (
     <Form action={action} className="flex flex-col gap-4">
+      <GoogleSignInButton />
+
+      <div className="relative py-1">
+        <div className="absolute inset-0 flex items-center">
+          <div className="w-full border-t border-[#eee7da]" />
+        </div>
+        <div className="relative flex justify-center">
+          <span className="bg-white px-3 text-xs text-[#a09480]">
+            OR CONTINUE WITH EMAIL
+          </span>
+        </div>
+      </div>
+
       <div className="flex flex-col gap-2">
         <Label className="font-normal text-muted-foreground" htmlFor="email">
           Email
@@ -41,7 +54,7 @@ export function AuthForm({
           className="h-10 rounded-lg border-border/50 bg-muted/50 text-sm transition-colors focus:border-foreground/20 focus:bg-muted"
           id="password"
           name="password"
-          placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;"
+          placeholder="••••••••"
           required
           type="password"
         />
