@@ -2,14 +2,6 @@ import { type NextRequest, NextResponse } from "next/server";
 import { getToken } from "next-auth/jwt";
 import { guestRegex, isDevelopmentEnvironment } from "./lib/constants";
 
-const publicPaths = [
-  "/welcome",
-  "/login",
-  "/register",
-  "/privacy",
-  "/terms",
-];
-
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -22,7 +14,14 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  if (publicPaths.some((path) => pathname === `${base}${path}` || pathname === path)) {
+  const isPath = (path: string) =>
+    pathname === path || pathname === `${base}${path}`;
+
+  if (
+    isPath("/welcome") ||
+    isPath("/privacy") ||
+    isPath("/terms")
+  ) {
     return NextResponse.next();
   }
 
@@ -33,6 +32,10 @@ export async function proxy(request: NextRequest) {
   });
 
   if (!token) {
+    if (isPath("/login") || isPath("/register")) {
+      return NextResponse.next();
+    }
+
     const welcomeUrl = new URL(`${base}/welcome`, request.url);
     welcomeUrl.searchParams.set("next", pathname);
     return NextResponse.redirect(welcomeUrl);
@@ -40,13 +43,7 @@ export async function proxy(request: NextRequest) {
 
   const isGuest = guestRegex.test(token.email ?? "");
 
-  if (
-    token &&
-    !isGuest &&
-    ["/login", "/register"].some(
-      (path) => pathname === `${base}${path}` || pathname === path
-    )
-  ) {
+  if (!isGuest && (isPath("/login") || isPath("/register"))) {
     return NextResponse.redirect(new URL(`${base}/`, request.url));
   }
 
