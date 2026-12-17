@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 
@@ -31,6 +32,7 @@ export default function WelcomePage() {
           >
             Sign in
           </Link>
+
           <Link
             href="/register"
             className="rounded-full bg-[#a9823d] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#89672e]"
@@ -81,6 +83,7 @@ export default function WelcomePage() {
           >
             Create your ARCH account
           </Link>
+
           <Link
             href="/login"
             className="flex flex-1 items-center justify-center rounded-full border border-[#d8c69f] bg-white/80 px-8 py-4 text-sm font-bold text-[#665332] transition hover:bg-[#f2eadb]"
@@ -117,9 +120,11 @@ export default function WelcomePage() {
               <span className="text-xs font-bold tracking-[0.2em] text-[#b18a43]">
                 {item.number}
               </span>
+
               <h2 className="mt-4 text-lg font-semibold text-[#383022]">
                 {item.title}
               </h2>
+
               <p className="mt-2 text-sm leading-6 text-[#817765]">
                 {item.description}
               </p>
@@ -129,11 +134,13 @@ export default function WelcomePage() {
       </section>
 
       <footer className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-3 border-t border-[#e8dfce] px-6 py-6 text-xs text-[#8b806d] sm:flex-row sm:px-10">
-        <span>© {new Date().getFullYear()} ARCH AI. Built for curious minds.</span>
+        <span>© 2026 ARCH AI. Built for curious minds.</span>
+
         <div className="flex gap-5">
           <Link href="/privacy" className="transition hover:text-[#9b762f]">
             Privacy Policy
           </Link>
+
           <Link href="/terms" className="transition hover:text-[#9b762f]">
             Terms of Service
           </Link>
