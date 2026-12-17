@@ -708,7 +708,7 @@ function ModelSelectorOption({
     <ModelSelectorItem
       aria-disabled={!curated}
       className={cn(
-        "flex w-full transition-colors",
+        "flex w-full items-start gap-2 py-2 transition-colors",
         model.id === selectedModelId &&
           "border-b border-dashed border-[#bd974e]",
         curated
@@ -719,16 +719,18 @@ function ModelSelectorOption({
       value={model.id}
     >
       <ModelSelectorLogo provider={logoProvider} />
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-  <ModelSelectorName className="font-medium">
-    {model.name}
-  </ModelSelectorName>
-  <span className="truncate text-[10px] leading-4 text-[#9b8b6c]">
-    {model.description}
-  </span>
-</div>
 
-      <div className="ml-auto flex items-center gap-2 text-[#80602a]">
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <ModelSelectorName className="font-medium">
+          {model.name}
+        </ModelSelectorName>
+
+        <span className="whitespace-normal break-words text-[10px] leading-4 text-[#9b8b6c]">
+          {model.description}
+        </span>
+      </div>
+
+      <div className="ml-auto flex shrink-0 items-center gap-2 pt-0.5 text-[#80602a]">
         {capabilities?.[model.id]?.tools
           ? maybeWithTooltip(
               <WrenchIcon className="size-3.5" />,
