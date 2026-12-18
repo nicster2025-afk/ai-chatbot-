@@ -1,13 +1,11 @@
+
 "use client";
 
 import { PanelLeftIcon } from "lucide-react";
 import { memo } from "react";
 import { Button } from "@/components/ui/button";
 import { useSidebar } from "@/components/ui/sidebar";
-import {
-  VisibilitySelector,
-  type VisibilityType,
-} from "./visibility-selector";
+import type { VisibilityType } from "./visibility-selector";
 
 function ArchHeaderMark() {
   return (
@@ -27,11 +25,7 @@ function ArchHeaderMark() {
   );
 }
 
-function PureChatHeader({
-  chatId,
-  selectedVisibilityType,
-  isReadonly,
-}: {
+function PureChatHeader(_props: {
   chatId: string;
   selectedVisibilityType: VisibilityType;
   isReadonly: boolean;
@@ -61,15 +55,6 @@ function PureChatHeader({
             INTELLIGENCE, REIMAGINED
           </span>
         </div>
-      </div>
-
-      <div className="ml-auto">
-        {!isReadonly && (
-          <VisibilitySelector
-            chatId={chatId}
-            selectedVisibilityType={selectedVisibilityType}
-          />
-        )}
       </div>
     </header>
   );
