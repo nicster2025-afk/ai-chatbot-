@@ -1,7 +1,8 @@
+
 import { groq } from "@ai-sdk/groq";
 import { customProvider, gateway } from "ai";
 import { isTestEnvironment } from "../constants";
-import { titleModel } from "./models";
+import { chatModels, titleModel } from "./models";
 
 export const myProvider = isTestEnvironment
   ? (() => {
@@ -10,12 +11,16 @@ export const myProvider = isTestEnvironment
         titleModel: mockTitleModel,
       } = require("./models.mock");
 
-      return customProvider({
-        languageModels: {
-          "chat-model": chatModel,
-          "title-model": mockTitleModel,
-        },
-      });
+      const languageModels: Record<string, typeof chatModel> = {
+        "chat-model": chatModel,
+        "title-model": mockTitleModel,
+      };
+
+      for (const model of chatModels) {
+        languageModels[model.id] = chatModel;
+      }
+
+      return customProvider({ languageModels });
     })()
   : null;
 
