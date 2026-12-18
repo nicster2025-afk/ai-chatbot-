@@ -8,7 +8,7 @@ const MAX_MESSAGES_PER_IP_PER_HOUR = 120;
 const TTL_SECONDS = 60 * 60;
 
 let client: ReturnType<typeof createClient> | null = null;
-let connection: Promise<void> | null = null;
+let connection: Promise<unknown> | null = null;
 
 async function getClient() {
   if (!process.env.REDIS_URL) {
