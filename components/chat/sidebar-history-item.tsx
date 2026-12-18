@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import { memo, useCallback } from "react";
 import { useChatVisibility } from "@/hooks/use-chat-visibility";
@@ -19,7 +20,6 @@ import {
 } from "../ui/sidebar";
 import {
   CheckCircleFillIcon,
-  GlobeIcon,
   LockIcon,
   MoreHorizontalIcon,
   ShareIcon,
@@ -37,21 +37,14 @@ const PureChatItem = ({
   onDelete: (chatId: string) => void;
   setOpenMobile: (open: boolean) => void;
 }) => {
-  const { visibilityType, setVisibilityType } = useChatVisibility({
+  const { visibilityType } = useChatVisibility({
     chatId: chat.id,
     initialVisibilityType: chat.visibility,
   });
+
   const closeMobile = useCallback(() => {
     setOpenMobile(false);
   }, [setOpenMobile]);
-
-  const handleSetPrivate = useCallback(() => {
-    setVisibilityType("private");
-  }, [setVisibilityType]);
-
-  const handleSetPublic = useCallback(() => {
-    setVisibilityType("public");
-  }, [setVisibilityType]);
 
   const handleDelete = useCallback(() => {
     onDelete(chat.id);
@@ -84,13 +77,14 @@ const PureChatItem = ({
           <DropdownMenuSub>
             <DropdownMenuSubTrigger className="cursor-pointer">
               <ShareIcon />
-              <span>Share</span>
+              <span>Privacy</span>
             </DropdownMenuSubTrigger>
+
             <DropdownMenuPortal>
               <DropdownMenuSubContent>
                 <DropdownMenuItem
-                  className="cursor-pointer flex-row justify-between"
-                  onClick={handleSetPrivate}
+                  className="flex-row justify-between cursor-default"
+                  disabled
                 >
                   <div className="flex flex-row items-center gap-2">
                     <LockIcon size={12} />
@@ -99,16 +93,6 @@ const PureChatItem = ({
                   {visibilityType === "private" ? (
                     <CheckCircleFillIcon />
                   ) : null}
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  className="cursor-pointer flex-row justify-between"
-                  onClick={handleSetPublic}
-                >
-                  <div className="flex flex-row items-center gap-2">
-                    <GlobeIcon />
-                    <span>Public</span>
-                  </div>
-                  {visibilityType === "public" ? <CheckCircleFillIcon /> : null}
                 </DropdownMenuItem>
               </DropdownMenuSubContent>
             </DropdownMenuPortal>
@@ -128,5 +112,6 @@ export const ChatItem = memo(PureChatItem, (prevProps, nextProps) => {
   if (prevProps.isActive !== nextProps.isActive) {
     return false;
   }
+
   return true;
 });
