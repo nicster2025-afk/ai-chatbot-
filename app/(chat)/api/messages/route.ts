@@ -1,3 +1,4 @@
+
 import { auth } from "@/app/(auth)/auth";
 import { getChatById, getMessagesByChatId } from "@/lib/db/queries";
 import { convertToUIMessages } from "@/lib/utils";
@@ -7,37 +8,43 @@ export async function GET(request: Request) {
   const chatId = searchParams.get("chatId");
 
   if (!chatId) {
-    return Response.json({ error: "chatId required" }, { status: 400 });
+    return Response.json(
+      { error: "chatId required" },
+      { status: 400 }
+    );
   }
 
-  const [session, chat, messages] = await Promise.all([
-    auth(),
-    getChatById({ id: chatId }),
-    getMessagesByChatId({ id: chatId }),
-  ]);
+  const session = await auth();
+
+  if (!session?.user?.id) {
+    return Response.json(
+      { error: "Unauthorized" },
+      { status: 401 }
+    );
+  }
+
+  const chat = await getChatById({ id: chatId });
 
   if (!chat) {
-    return Response.json({
-      isReadonly: false,
-      messages: [],
-      userId: null,
-      visibility: "private",
-    });
+    return Response.json(
+      { error: "Chat not found" },
+      { status: 404 }
+    );
   }
 
-  if (
-    chat.visibility === "private" &&
-    (!session?.user || session.user.id !== chat.userId)
-  ) {
-    return Response.json({ error: "forbidden" }, { status: 403 });
+  if (chat.userId !== session.user.id) {
+    return Response.json(
+      { error: "Forbidden" },
+      { status: 403 }
+    );
   }
 
-  const isReadonly = !session?.user || session.user.id !== chat.userId;
+  const messages = await getMessagesByChatId({ id: chatId });
 
   return Response.json({
-    isReadonly,
+    isReadonly: false,
     messages: convertToUIMessages(messages),
     userId: chat.userId,
-    visibility: chat.visibility,
+    visibility: "private",
   });
 }
