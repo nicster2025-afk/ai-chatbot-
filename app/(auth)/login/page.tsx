@@ -9,7 +9,11 @@ import { useActionState, useEffect, useState } from "react";
 import { AuthForm } from "@/components/chat/auth-form";
 import { SubmitButton } from "@/components/chat/submit-button";
 import { toast } from "@/components/chat/toast";
-import { type LoginActionState, login } from "../actions";
+import {
+  type LoginActionState,
+  continueAsGuest,
+  login,
+} from "../actions";
 
 export default function Page() {
   const router = useRouter();
@@ -74,12 +78,21 @@ export default function Page() {
 
             <div className="relative flex justify-center">
               <span className="bg-white px-3 text-xs text-[#a09480]">
-                NEW TO ARCH?
+                OR
               </span>
             </div>
           </div>
 
-          <p className="text-center text-sm leading-6 text-[#817765]">
+          <form action={continueAsGuest}>
+            <button
+              type="submit"
+              className="min-h-12 w-full rounded-xl border border-[#d8c69f] bg-[#f8f3e9] px-4 py-3 text-sm font-semibold text-[#80602a] transition hover:bg-[#eee3ca]"
+            >
+              Continue as guest
+            </button>
+          </form>
+
+          <p className="pt-3 text-center text-sm leading-6 text-[#817765]">
             Don't have an account?{" "}
             <Link
               className="font-semibold text-[#9b762f] hover:underline"
