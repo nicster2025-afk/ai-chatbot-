@@ -1,9 +1,8 @@
+
 "use server";
 
 import { z } from "zod";
-
 import { createUser, getUser } from "@/lib/db/queries";
-
 import { signIn } from "./auth";
 
 const authFormSchema = z.object({
@@ -41,6 +40,12 @@ export const login = async (
   }
 };
 
+export async function continueAsGuest() {
+  await signIn("guest", {
+    redirectTo: "/",
+  });
+}
+
 export type RegisterActionState = {
   status:
     | "idle"
@@ -64,9 +69,11 @@ export const register = async (
     const [user] = await getUser(validatedData.email);
 
     if (user) {
-      return { status: "user_exists" } as RegisterActionState;
+      return { status: "user_exists" };
     }
+
     await createUser(validatedData.email, validatedData.password);
+
     await signIn("credentials", {
       email: validatedData.email,
       password: validatedData.password,
