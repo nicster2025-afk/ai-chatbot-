@@ -1,3 +1,4 @@
+
 import { geolocation, ipAddress } from "@vercel/functions";
 import {
   convertToModelMessages,
@@ -78,8 +79,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const { id, message, messages, selectedChatModel, selectedVisibilityType } =
-      requestBody;
+    const { id, message, messages, selectedChatModel } = requestBody;
 
     const [botIdResult, session] = await Promise.all([
       checkBotId().catch(() => null),
@@ -107,7 +107,9 @@ export async function POST(request: Request) {
       id: session.user.id,
     });
 
-    if (messageCount > entitlementsByUserType[userType].maxMessagesPerHour) {
+    if (
+      messageCount >= entitlementsByUserType[userType].maxMessagesPerHour
+    ) {
       return new ChatbotError("rate_limit:chat").toResponse();
     }
 
@@ -121,14 +123,16 @@ export async function POST(request: Request) {
       if (chat.userId !== session.user.id) {
         return new ChatbotError("forbidden:chat").toResponse();
       }
+
       messagesFromDb = await getMessagesByChatId({ id });
     } else if (message?.role === "user") {
       await saveChat({
         id,
         title: "New chat",
         userId: session.user.id,
-        visibility: selectedVisibilityType,
+        visibility: "private",
       });
+
       titlePromise = generateTitleFromUserMessage({ message });
     }
 
@@ -151,6 +155,7 @@ export async function POST(request: Request) {
               ]) ?? []
         )
       );
+
       uiMessages = dbMessages.map((msg) => ({
         ...msg,
         parts: msg.parts.map((part) => {
@@ -158,8 +163,12 @@ export async function POST(request: Request) {
             "toolCallId" in part &&
             approvalStates.has(String(part.toolCallId))
           ) {
-            return { ...part, ...approvalStates.get(String(part.toolCallId)) };
+            return {
+              ...part,
+              ...approvalStates.get(String(part.toolCallId)),
+            };
           }
+
           return part;
         }),
       })) as ChatMessage[];
@@ -221,6 +230,7 @@ export async function POST(request: Request) {
           if (hasModelActivity && phase !== "thinking") {
             return;
           }
+
           dataStream.write({
             data: {
               message: messageText,
@@ -256,6 +266,7 @@ export async function POST(request: Request) {
           if (hasModelActivity) {
             return;
           }
+
           hasModelActivity = true;
           clearHealthCheckTimer();
           writeWaitingStatus("thinking", "Thinking...");
@@ -290,7 +301,8 @@ export async function POST(request: Request) {
           onEnd() {
             stopWaitingStatus();
           },
-          onError() {
+          onError({ error }) {
+            console.error("ARCH model stream error:", error);
             stopWaitingStatus();
           },
           providerOptions: {
@@ -360,6 +372,7 @@ export async function POST(request: Request) {
               const existingMsg = uiMessages.find(
                 (m) => m.id === finishedMsg.id
               );
+
               if (existingMsg) {
                 await updateMessage({
                   id: finishedMsg.id,
@@ -404,6 +417,7 @@ export async function POST(request: Request) {
         ) {
           return "AI Gateway requires a valid credit card on file to service requests. Please visit https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai%3Fmodal%3Dadd-credit-card to add a card and unlock your free credits.";
         }
+
         return "Oops, an error occurred!";
       },
       originalMessages: isToolApprovalFlow ? uiMessages : undefined,
@@ -414,11 +428,14 @@ export async function POST(request: Request) {
         if (!process.env.REDIS_URL) {
           return;
         }
+
         try {
           const streamContext = getStreamContext();
+
           if (streamContext) {
             const streamId = generateId();
             await createStreamId({ chatId: id, streamId });
+
             await streamContext.createNewResumableStream(
               streamId,
               () => sseStream
