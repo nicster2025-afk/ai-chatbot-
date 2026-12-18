@@ -4,55 +4,73 @@ import Link from "next/link";
 
 const sections = [
   {
-    title: "1. Information we collect",
+    title: "1. Information ARCH handles",
     content: [
-      "When you create an ARCH account, we collect your email address and the password information needed to authenticate you. Passwords are hashed before being stored.",
-      "We also store conversations, messages and documents you create in ARCH so that you can return to your work.",
-      "When you use AI features, the prompts, files or other content you submit may be processed by the AI services required to generate a response.",
+      "When you register with an email and password, ARCH stores your email address and a securely hashed password. When you sign in with Google, ARCH receives account information made available through Google, such as your email address, name and profile image.",
+      "When you use guest mode, ARCH creates an internal guest identity so that your session and conversations can be associated with you. Guest mode does not ask you to provide an email address.",
+      "ARCH stores prompts, messages, chat titles, documents and other content you create or submit.",
+      "Technical information, including your IP address and request information, may be processed to operate the service, apply usage limits, prevent abuse and investigate errors.",
     ],
   },
   {
-    title: "2. How we use information",
+    title: "2. How information is used",
     content: [
-      "We use account information to create and manage your account.",
-      "We use conversations and documents to provide chat history, saved work and AI features.",
-      "We may process technical information when necessary to maintain, protect and troubleshoot the service.",
+      "Information is used to authenticate users, maintain sessions, provide chat history, operate AI features, enforce usage limits, protect the platform and troubleshoot technical problems.",
+      "Guest and registered users may have different usage limits. Current intended hourly message limits are 20 for guests and 100 for registered users. Additional anti-abuse limits may apply.",
     ],
   },
   {
-    title: "3. AI services and third parties",
+    title: "3. Private conversations",
     content: [
-      "ARCH uses third-party infrastructure and AI model providers to operate its features. When you submit a prompt, relevant content may be sent to the provider serving your selected model.",
-      "Those providers process information under their own terms and privacy policies. Their data practices may differ, so review the relevant provider's policy when using a model.",
-      "We do not sell your personal information.",
+      "ARCH conversations are intended to be private. Access to a conversation is restricted by the application to the account or guest session that owns it.",
+      "Private does not mean end-to-end encrypted. ARCH and the infrastructure providers required to operate the service may process stored content.",
+      "You should protect your sign-in details and avoid sharing your guest session or device with other people.",
     ],
   },
   {
-    title: "4. Storage and security",
+    title: "4. AI providers and other services",
     content: [
-      "ARCH uses database and hosting services to store account information, conversations and saved documents.",
-      "We take reasonable steps to protect information, but no internet service or storage system can be guaranteed to be completely secure.",
-      "You should avoid submitting passwords, financial details or other highly sensitive information into AI conversations.",
+      "ARCH uses third-party AI providers to generate responses. When you send a prompt, the relevant text and any supported attachments may be transmitted to the provider serving your selected model.",
+      "ARCH also relies on hosting, database and file-storage providers to operate the platform. These providers may process information as needed to provide their services.",
+      "Third-party providers have their own privacy policies, terms and data-handling practices. Review those policies when deciding what information to submit.",
+      "ARCH does not sell your personal information.",
     ],
   },
   {
-    title: "5. Your choices",
+    title: "5. Files and attachments",
     content: [
-      "You can choose what information you submit to ARCH and which AI features you use.",
-      "Chat history and saved documents may be stored with your account. Removing a conversation from your history does not necessarily remove copies already processed by a third-party AI provider.",
-      "Account deletion and data-request procedures should be provided through an official ARCH contact channel before public launch.",
+      "Supported image uploads are stored using private file storage and are served through authenticated application routes. Access is restricted to the owner of the relevant session or account.",
+      "If you submit an image to an AI feature, its contents may also be processed by the AI provider needed to answer your request.",
+      "Deleting a conversation may not automatically remove every separately stored file or copy already processed by a third-party provider.",
     ],
   },
   {
-    title: "6. Children's privacy",
+    title: "6. Storage and retention",
     content: [
-      "ARCH is not intended to collect personal information from children in ways that are prohibited by applicable law. Anyone using ARCH should have any required parent or guardian permission.",
+      "Account information and conversations are stored so that ARCH can provide account features and chat history.",
+      "You can use the available chat deletion controls to remove conversations from your ARCH history. Deletion from ARCH does not guarantee immediate deletion from backups, technical logs or third-party provider systems.",
+      "Guest sessions use an internal guest identity. If you lose the browser session or its authentication data, you may not be able to recover the guest conversations.",
+      "A complete account-deletion and data-request process should be published before public launch. Until then, do not assume that deleting chat history deletes every account record.",
     ],
   },
   {
-    title: "7. Changes to this policy",
+    title: "7. Security",
     content: [
-      "This policy may be updated as ARCH develops. The latest version will be published on this page, with its updated date shown below.",
+      "ARCH uses access controls and reasonable technical measures to protect information. No internet service or storage system can be guaranteed to be completely secure.",
+      "Do not submit passwords, payment details, private credentials or highly sensitive personal information into AI conversations.",
+    ],
+  },
+  {
+    title: "8. Children and guardian permission",
+    content: [
+      "Users must follow the age requirements and parent or guardian permission rules that apply where they live. Where required, a parent or guardian should review ARCH before a young person uses it.",
+      "ARCH should not be used to collect or share another person's personal information without a lawful reason and appropriate permission.",
+    ],
+  },
+  {
+    title: "9. Changes to this policy",
+    content: [
+      "This policy may change as ARCH develops. The latest version will be published on this page with its updated date.",
     ],
   },
 ];
@@ -92,19 +110,20 @@ export default function PrivacyPage() {
         </h1>
 
         <p className="mt-4 text-sm text-[#8c806d]">
-          Last updated: December 17, 2026
+          Last updated: December 18, 2026
         </p>
 
         <div className="mt-8 rounded-2xl border border-[#e6d9c2] bg-[#f3ecdf] p-5 text-sm leading-7 text-[#74664e]">
-          This is the initial privacy policy for ARCH. It should be reviewed
-          and completed with the operator's contact details and applicable
-          legal requirements before the service is publicly launched.
+          This policy describes the current intended operation of ARCH. The
+          operator's legal identity, monitored privacy contact address,
+          retention schedule and formal data-request process must be added
+          and reviewed before public launch.
         </div>
 
         <p className="mt-8 text-base leading-8 text-[#716858]">
-          Your privacy matters. This page explains what information ARCH
-          handles, why it is used and how third-party services may be involved
-          when you use the platform.
+          This policy explains what information ARCH handles, why it is used,
+          and how third-party services may be involved when you use the
+          platform.
         </p>
 
         <div className="mt-10 space-y-10">
@@ -129,8 +148,9 @@ export default function PrivacyPage() {
         </div>
 
         <div className="mt-12 border-t border-[#e8dfce] pt-6 text-sm leading-7 text-[#8c806d]">
-          Questions about privacy? An official ARCH privacy contact address
-          should be added here before public launch.
+          Privacy contact: the operator must publish a monitored contact
+          address before public launch. Do not send sensitive information
+          until an official contact channel is available.
         </div>
       </article>
 
