@@ -42,6 +42,7 @@ import {
   type ChatModel,
   chatModels,
   DEFAULT_CHAT_MODEL,
+  VISION_CHAT_MODEL,
   type ModelCapabilities,
 } from "@/lib/ai/models";
 import type { Attachment, ChatMessage } from "@/lib/types";
@@ -289,6 +290,10 @@ function PureMultimodalInput({
   const handleFileChange = useCallback(
     async (event: ChangeEvent<HTMLInputElement>) => {
       const files = Array.from(event.target.files || []);
+      if (files.some((file) => file.type.startsWith("image/"))) {
+        onModelChange?.(VISION_CHAT_MODEL);
+        setCookie("chat-model", VISION_CHAT_MODEL);
+      }
       setUploadQueue(files.map((file) => file.name));
 
       try {
@@ -307,7 +312,7 @@ function PureMultimodalInput({
         setUploadQueue([]);
       }
     },
-    [setAttachments, uploadFile]
+    [onModelChange, setAttachments, uploadFile]
   );
 
   const handlePaste = useCallback(
@@ -321,6 +326,8 @@ function PureMultimodalInput({
 
       if (imageItems.length === 0) return;
 
+      onModelChange?.(VISION_CHAT_MODEL);
+      setCookie("chat-model", VISION_CHAT_MODEL);
       event.preventDefault();
       setUploadQueue((prev) => [...prev, "Pasted image"]);
 
@@ -349,7 +356,7 @@ function PureMultimodalInput({
         setUploadQueue([]);
       }
     },
-    [setAttachments, uploadFile]
+    [onModelChange, setAttachments, uploadFile]
   );
 
   useEffect(() => {
@@ -462,6 +469,9 @@ function PureMultimodalInput({
         type="file"
       />
 
+        type="file"
+      />
+
       <div className="relative">
         {slashOpen ? (
           <SlashCommandMenu
@@ -533,7 +543,7 @@ function PureMultimodalInput({
           <PromptInputTools>
             <AttachmentsButton
               fileInputRef={fileInputRef}
-              selectedModelId={selectedModelId}
+              onModelChange={onModelChange}
               status={status}
             />
 
@@ -610,42 +620,28 @@ const AttachmentPreviewItem = memo(PureAttachmentPreviewItem);
 
 function PureAttachmentsButton({
   fileInputRef,
+  onModelChange,
   status,
-  selectedModelId,
 }: {
   fileInputRef: React.MutableRefObject<HTMLInputElement | null>;
+  onModelChange?: (modelId: string) => void;
   status: UseChatHelpers<ChatMessage>["status"];
-  selectedModelId: string;
 }) {
-  const { data: modelsResponse } = useSWR(
-    `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/models`,
-    (url: string) => fetch(url).then((response) => response.json()),
-    { dedupingInterval: 3_600_000, revalidateOnFocus: false }
-  );
-
-  const capabilities: Record<string, ModelCapabilities> | undefined =
-    modelsResponse?.capabilities ?? modelsResponse;
-
-  const hasVision = capabilities?.[selectedModelId]?.vision ?? false;
-
   const handleClick = useCallback(
     (event: React.MouseEvent<HTMLButtonElement>) => {
       event.preventDefault();
+      onModelChange?.(VISION_CHAT_MODEL);
+      setCookie("chat-model", VISION_CHAT_MODEL);
       fileInputRef.current?.click();
     },
-    [fileInputRef]
+    [fileInputRef, onModelChange]
   );
 
   return (
     <Button
-      className={cn(
-        "size-8 rounded-xl border border-[#e2d6bd] p-1 transition-colors",
-        hasVision
-          ? "text-[#80602a] hover:border-[#bd974e] hover:bg-[#eee7d8] hover:text-[#493a24]"
-          : "cursor-not-allowed text-[#b9ad96]/60"
-      )}
+      className="size-8 rounded-xl border border-[#e2d6bd] p-1 text-[#80602a] transition-colors hover:border-[#bd974e] hover:bg-[#eee7d8] hover:text-[#493a24]"
       data-testid="attachments-button"
-      disabled={status !== "ready" || !hasVision}
+      disabled={status !== "ready"}
       onClick={handleClick}
       variant="ghost"
     >
