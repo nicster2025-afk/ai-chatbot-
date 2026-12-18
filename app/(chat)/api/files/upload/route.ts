@@ -12,10 +12,10 @@ const FileSchema = z.object({
   file: z
     .instanceof(Blob)
     .refine((file) => file.size <= MAX_FILE_SIZE, {
-      message: "File size should be less than 5MB",
+      message: "File size must be below 5 MB",
     })
     .refine((file) => ALLOWED_TYPES.includes(file.type), {
-      message: "File type should be JPEG or PNG",
+      message: "Only JPEG and PNG images are supported",
     }),
 });
 
@@ -23,17 +23,10 @@ export async function POST(request: Request) {
   try {
     const session = await auth();
 
-    if (!session) {
+    if (!session?.user?.id) {
       return NextResponse.json(
         { error: "Unauthorized" },
         { status: 401 }
-      );
-    }
-
-    if (!request.body) {
-      return NextResponse.json(
-        { error: "Request body is empty" },
-        { status: 400 }
       );
     }
 
@@ -47,14 +40,14 @@ export async function POST(request: Request) {
       );
     }
 
-    const validatedFile = FileSchema.safeParse({
+    const validation = FileSchema.safeParse({
       file: fileEntry,
     });
 
-    if (!validatedFile.success) {
+    if (!validation.success) {
       return NextResponse.json(
         {
-          error: validatedFile.error.issues
+          error: validation.error.issues
             .map((issue) => issue.message)
             .join(", "),
         },
@@ -62,39 +55,34 @@ export async function POST(request: Request) {
       );
     }
 
-    const token = process.env.ARCH_PUBLIC_BLOB_READ_WRITE_TOKEN;
+    const extension =
+      fileEntry.type === "image/png" ? "png" : "jpg";
 
-    if (!token) {
-      console.error(
-        "ARCH public Blob token is missing."
-      );
+    const pathname =
+      `${session.user.id}/${crypto.randomUUID()}.${extension}`;
 
-      return NextResponse.json(
-        { error: "Image storage is not configured." },
-        { status: 500 }
-      );
-    }
-
-    const safeName = fileEntry.name.replace(
-      /[^a-zA-Z0-9._-]/g,
-      "_"
-    );
-
-    const fileBuffer = await fileEntry.arrayBuffer();
-
-    const data = await put(safeName, fileBuffer, {
-      access: "public",
+    const blob = await put(pathname, fileEntry, {
+      access: "private",
       contentType: fileEntry.type,
-      addRandomSuffix: true,
-      token,
+      addRandomSuffix: false,
     });
 
-    return NextResponse.json(data);
+    const url = new URL("/api/files", request.url);
+    url.searchParams.set("pathname", blob.pathname);
+
+    return NextResponse.json({
+      url: url.toString(),
+      pathname: blob.pathname,
+      contentType: fileEntry.type,
+    });
   } catch (error) {
-    console.error("ARCH image upload error:", error);
+    console.error("[ARCH] Private image upload failed", {
+      errorName:
+        error instanceof Error ? error.name : "UnknownError",
+    });
 
     return NextResponse.json(
-      { error: "Image upload failed. Please try again." },
+      { error: "Private image upload failed." },
       { status: 500 }
     );
   }
