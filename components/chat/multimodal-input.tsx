@@ -469,6 +469,7 @@ function PureMultimodalInput({
         type="file"
       />
 
+       
 
       <div className="relative">
         {slashOpen ? (
@@ -621,3 +622,315 @@ function PureAttachmentsButton({
   onModelChange,
   status,
 }: {
+  fileInputRef: React.MutableRefObject<HTMLInputElement | null>;
+  onModelChange?: (modelId: string) => void;
+  status: UseChatHelpers<ChatMessage>["status"];
+}) {
+  const handleClick = useCallback(
+    (event: React.MouseEvent<HTMLButtonElement>) => {
+      event.preventDefault();
+      onModelChange?.(VISION_CHAT_MODEL);
+      setCookie("chat-model", VISION_CHAT_MODEL);
+      fileInputRef.current?.click();
+    },
+    [fileInputRef, onModelChange]
+  );
+
+  return (
+    <Button
+      className="size-8 rounded-xl border border-[#e2d6bd] p-1 text-[#80602a] transition-colors hover:border-[#bd974e] hover:bg-[#eee7d8] hover:text-[#493a24]"
+      data-testid="attachments-button"
+      disabled={status !== "ready"}
+      onClick={handleClick}
+      variant="ghost"
+    >
+      <PaperclipIcon size={14} style={{ height: 14, width: 14 }} />
+    </Button>
+  );
+}
+
+const AttachmentsButton = memo(PureAttachmentsButton);
+
+function ModelSelectorOption({
+  capabilities,
+  curated,
+  model,
+  onModelChange,
+  selectedModelId,
+  setOpen,
+}: {
+  capabilities: Record<string, ModelCapabilities> | undefined;
+  curated: boolean;
+  model: ChatModel;
+  onModelChange?: (modelId: string) => void;
+  selectedModelId: string;
+  setOpen: Dispatch<SetStateAction<boolean>>;
+}) {
+  const [logoProvider] = model.id.split("/");
+
+  const maybeWithTooltip = (icon: ReactNode, label: string) => {
+    if (!curated) return icon;
+
+    return (
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <span className="inline-flex">{icon}</span>
+        </TooltipTrigger>
+        <TooltipContent side="top" sideOffset={8}>
+          {label}
+        </TooltipContent>
+      </Tooltip>
+    );
+  };
+
+  const handleSelect = useCallback(() => {
+    if (!curated) return;
+
+    onModelChange?.(model.id);
+    setCookie("chat-model", model.id);
+    setOpen(false);
+
+    setTimeout(() => {
+      document
+        .querySelector<HTMLTextAreaElement>(
+          "[data-testid='multimodal-input']"
+        )
+        ?.focus();
+    }, 50);
+  }, [curated, model.id, onModelChange, setOpen]);
+
+  const option = (
+    <ModelSelectorItem
+      aria-disabled={!curated}
+      className={cn(
+        "flex w-full items-start gap-2 py-2 transition-colors",
+        model.id === selectedModelId &&
+          "border-b border-dashed border-[#bd974e]",
+        curated
+          ? "data-[selected=true]:bg-[#eee7d8] data-[selected=true]:text-[#493a24]"
+          : "cursor-not-allowed opacity-40 data-[selected=true]:bg-transparent data-[selected=true]:opacity-60 data-[selected=true]:ring-1 data-[selected=true]:ring-[#d8c9a9] data-[selected=true]:ring-inset"
+      )}
+      onSelect={handleSelect}
+      value={model.id}
+    >
+      <ModelSelectorLogo provider={logoProvider} />
+
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <ModelSelectorName className="font-medium">
+          {model.name}
+        </ModelSelectorName>
+
+        <span className="whitespace-normal break-words text-[10px] leading-4 text-[#9b8b6c]">
+          {model.description}
+        </span>
+      </div>
+
+      <div className="ml-auto flex shrink-0 items-center gap-2 pt-0.5 text-[#80602a]">
+        {capabilities?.[model.id]?.tools
+          ? maybeWithTooltip(
+              <WrenchIcon className="size-3.5" />,
+              "Supports tool use"
+            )
+          : null}
+
+        {capabilities?.[model.id]?.vision
+          ? maybeWithTooltip(
+              <EyeIcon className="size-3.5" />,
+              "Supports vision"
+            )
+          : null}
+
+        {capabilities?.[model.id]?.reasoning
+          ? maybeWithTooltip(
+              <BrainIcon className="size-3.5" />,
+              "Supports reasoning"
+            )
+          : null}
+
+        {!curated && (
+          <LockIcon className="size-3 text-[#a39780]" />
+        )}
+      </div>
+    </ModelSelectorItem>
+  );
+
+  if (curated) return option;
+
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <div className="w-full cursor-not-allowed">{option}</div>
+      </TooltipTrigger>
+      <TooltipContent side="right" sideOffset={8}>
+        This model is not available in the demo.
+      </TooltipContent>
+    </Tooltip>
+  );
+}
+
+function PureModelSelectorCompact({
+  selectedModelId,
+  onModelChange,
+}: {
+  selectedModelId: string;
+  onModelChange?: (modelId: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+
+  const { data: modelsData } = useSWR(
+    `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/models`,
+    (url: string) => fetch(url).then((response) => response.json()),
+    { dedupingInterval: 3_600_000, revalidateOnFocus: false }
+  );
+
+  const capabilities: Record<string, ModelCapabilities> | undefined =
+    modelsData?.capabilities ?? modelsData;
+
+  const dynamicModels: ChatModel[] | undefined = modelsData?.models;
+  const activeModels = dynamicModels ?? chatModels;
+
+  const selectedModel =
+    activeModels.find((model: ChatModel) => model.id === selectedModelId) ??
+    activeModels.find(
+      (model: ChatModel) => model.id === DEFAULT_CHAT_MODEL
+    ) ??
+    activeModels[0];
+
+  const [provider] = selectedModel.id.split("/");
+
+  return (
+    <ModelSelector onOpenChange={setOpen} open={open}>
+      <ModelSelectorTrigger asChild>
+        <Button
+          className="h-8 max-w-[200px] justify-between gap-1.5 rounded-xl px-2 text-xs text-[#80602a] transition-colors hover:bg-[#eee7d8] hover:text-[#493a24]"
+          data-testid="model-selector"
+          variant="ghost"
+        >
+          {provider ? <ModelSelectorLogo provider={provider} /> : null}
+          <ModelSelectorName>{selectedModel.name}</ModelSelectorName>
+        </Button>
+      </ModelSelectorTrigger>
+
+      <ModelSelectorContent commandDefaultValue={selectedModel.id}>
+        <ModelSelectorInput placeholder="Search models..." />
+        <ModelSelectorList>
+          {(() => {
+            const curatedIds = new Set(chatModels.map((model) => model.id));
+
+            const allModels = dynamicModels
+              ? [
+                  ...chatModels,
+                  ...dynamicModels.filter(
+                    (model) => !curatedIds.has(model.id)
+                  ),
+                ]
+              : chatModels;
+
+            const grouped: Record<
+              string,
+              { model: ChatModel; curated: boolean }[]
+            > = {};
+
+            for (const model of allModels) {
+              const key = curatedIds.has(model.id)
+                ? "_available"
+                : model.provider;
+
+              if (!grouped[key]) grouped[key] = [];
+
+              grouped[key].push({
+                curated: curatedIds.has(model.id),
+                model,
+              });
+            }
+
+            const sortedKeys = Object.keys(grouped).sort((a, b) => {
+              if (a === "_available") return -1;
+              if (b === "_available") return 1;
+              return a.localeCompare(b);
+            });
+
+            const providerNames: Record<string, string> = {
+              alibaba: "Alibaba",
+              anthropic: "Anthropic",
+              "arcee-ai": "Arcee AI",
+              bytedance: "ByteDance",
+              cohere: "Cohere",
+              deepseek: "DeepSeek",
+              google: "Google",
+              inception: "Inception",
+              kwaipilot: "Kwaipilot",
+              meituan: "Meituan",
+              meta: "Meta",
+              minimax: "MiniMax",
+              mistral: "Mistral",
+              moonshotai: "Moonshot",
+              morph: "Morph",
+              nvidia: "Nvidia",
+              openai: "OpenAI",
+              perplexity: "Perplexity",
+              "prime-intellect": "Prime Intellect",
+              xai: "xAI",
+              xiaomi: "Xiaomi",
+              zai: "Zai",
+            };
+
+            return sortedKeys.map((key) => (
+              <ModelSelectorGroup
+                heading={
+                  key === "_available"
+                    ? "Available"
+                    : (providerNames[key] ?? key)
+                }
+                key={key}
+              >
+                {grouped[key].map(({ model, curated }) => (
+                  <ModelSelectorOption
+                    capabilities={capabilities}
+                    curated={curated}
+                    key={model.id}
+                    model={model}
+                    onModelChange={onModelChange}
+                    selectedModelId={selectedModel.id}
+                    setOpen={setOpen}
+                  />
+                ))}
+              </ModelSelectorGroup>
+            ));
+          })()}
+        </ModelSelectorList>
+      </ModelSelectorContent>
+    </ModelSelector>
+  );
+}
+
+const ModelSelectorCompact = memo(PureModelSelectorCompact);
+
+function PureStopButton({
+  stop,
+  setMessages,
+}: {
+  stop: () => void;
+  setMessages: UseChatHelpers<ChatMessage>["setMessages"];
+}) {
+  const handleClick = useCallback(
+    (event: React.MouseEvent<HTMLButtonElement>) => {
+      event.preventDefault();
+      stop();
+      setMessages((messages) => messages);
+    },
+    [setMessages, stop]
+  );
+
+  return (
+    <Button
+      className="size-9 rounded-xl bg-[#eee7d8] p-1 text-[#80602a] transition-all duration-200 hover:bg-[#e2d6bd] hover:text-[#493a24] active:scale-95"
+      data-testid="stop-button"
+      onClick={handleClick}
+    >
+      <StopIcon size={14} />
+    </Button>
+  );
+}
+
+const StopButton = memo(PureStopButton);
