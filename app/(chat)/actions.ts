@@ -1,3 +1,4 @@
+
 "use server";
 
 import { cookies } from "next/headers";
@@ -17,16 +18,19 @@ export async function saveChatModelAsCookie(model: string) {
 
 export async function deleteTrailingMessages({ id }: { id: string }) {
   const session = await auth();
+
   if (!session?.user?.id) {
     throw new Error("Unauthorized");
   }
 
   const [message] = await getMessageById({ id });
+
   if (!message) {
     throw new Error("Message not found");
   }
 
   const chat = await getChatById({ id: message.chatId });
+
   if (!chat || chat.userId !== session.user.id) {
     throw new Error("Unauthorized");
   }
@@ -39,20 +43,25 @@ export async function deleteTrailingMessages({ id }: { id: string }) {
 
 export async function updateChatVisibility({
   chatId,
-  visibility,
+  visibility: _visibility,
 }: {
   chatId: string;
   visibility: VisibilityType;
 }) {
   const session = await auth();
+
   if (!session?.user?.id) {
     throw new Error("Unauthorized");
   }
 
   const chat = await getChatById({ id: chatId });
+
   if (!chat || chat.userId !== session.user.id) {
     throw new Error("Unauthorized");
   }
 
-  await updateChatVisibilityById({ chatId, visibility });
+  await updateChatVisibilityById({
+    chatId,
+    visibility: "private",
+  });
 }
