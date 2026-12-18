@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import { continueAsGuest } from "@/app/(auth)/actions";
 
 function ArchMark({ large = false }: { large?: boolean }) {
   return (
@@ -91,7 +92,7 @@ export default function WelcomePage() {
           what you imagine into something real.
         </p>
 
-        <div className="mt-9 flex w-full max-w-md flex-col gap-3 sm:flex-row">
+        <div className="mt-9 flex w-full max-w-4xl flex-col gap-3 sm:flex-row">
           <Link
             href="/register"
             className="flex min-h-14 flex-1 items-center justify-center rounded-full bg-[#a9823d] px-6 py-4 text-sm font-bold text-white shadow-[0_10px_25px_rgba(139,104,43,0.2)] transition hover:-translate-y-0.5 hover:bg-[#89672e]"
@@ -105,7 +106,21 @@ export default function WelcomePage() {
           >
             I already have an account
           </Link>
+
+          <form action={continueAsGuest} className="flex flex-1">
+            <button
+              type="submit"
+              className="min-h-14 w-full rounded-full border border-[#d8c69f] bg-[#f2eadb] px-6 py-4 text-sm font-bold text-[#665332] transition hover:bg-[#e9ddc6]"
+            >
+              Try ARCH as a guest
+            </button>
+          </form>
         </div>
+
+        <p className="mt-3 text-xs text-[#928673]">
+          Guest sessions have limited usage and may not be recoverable if
+          your session is lost.
+        </p>
 
         <div className="mt-16 grid w-full max-w-4xl gap-4 text-left sm:mt-20 sm:grid-cols-3">
           {[
