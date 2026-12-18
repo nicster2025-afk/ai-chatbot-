@@ -1,22 +1,35 @@
+
 import { createClient } from "redis";
 
 import { isProductionEnvironment } from "@/lib/constants";
 import { ChatbotError } from "@/lib/errors";
 
-const MAX_MESSAGES = 10;
+const MAX_MESSAGES_PER_IP_PER_HOUR = 120;
 const TTL_SECONDS = 60 * 60;
 
 let client: ReturnType<typeof createClient> | null = null;
+let connection: Promise<void> | null = null;
 
-function getClient() {
-  if (!client && process.env.REDIS_URL) {
+async function getClient() {
+  if (!process.env.REDIS_URL) {
+    return null;
+  }
+
+  if (!client) {
     client = createClient({ url: process.env.REDIS_URL });
     client.on("error", () => undefined);
-    client.connect().catch(() => {
-      client = null;
-    });
+
+    connection = client.connect();
   }
-  return client;
+
+  try {
+    await connection;
+    return client?.isReady ? client : null;
+  } catch {
+    client = null;
+    connection = null;
+    return null;
+  }
 }
 
 export async function checkIpRateLimit(ip: string | undefined) {
@@ -24,20 +37,21 @@ export async function checkIpRateLimit(ip: string | undefined) {
     return;
   }
 
-  const redis = getClient();
-  if (!redis?.isReady) {
+  const redis = await getClient();
+
+  if (!redis) {
     return;
   }
 
   try {
-    const key = `ip-rate-limit:${ip}`;
-    const [count] = await redis
-      .multi()
-      .incr(key)
-      .expire(key, TTL_SECONDS, "NX")
-      .exec();
+    const key = `arch:ip-rate-limit:${ip}`;
+    const count = await redis.incr(key);
 
-    if (typeof count === "number" && count > MAX_MESSAGES) {
+    if (count === 1) {
+      await redis.expire(key, TTL_SECONDS);
+    }
+
+    if (count > MAX_MESSAGES_PER_IP_PER_HOUR) {
       throw new ChatbotError("rate_limit:chat");
     }
   } catch (error) {
