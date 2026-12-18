@@ -245,3 +245,32 @@ export async function getModelAvailability(
     return "unknown";
   }
 }
+
+/**
+ * Automatically selects a specialist for clearly identifiable tasks.
+ * Otherwise, the currently selected model is preserved.
+ */
+export function selectAutomaticModel(
+  prompt: string,
+  hasImage = false,
+  currentModelId = DEFAULT_CHAT_MODEL
+): string {
+  if (hasImage) return VISION_CHAT_MODEL;
+
+  const text = prompt.toLowerCase();
+
+  const codingSignals =
+    /\b(write|build|create|debug|fix|refactor|review|implement|program|code|typescript|javascript|python|react|next\.js|sql|api|function|component|repository|github|deployment|vercel)\b/;
+
+  const reasoningSignals =
+    /\b(prove|derive|solve|calculate|analyse|analyze|reason|logic puzzle|step by step|complex problem|mathematical|maths|mathematics)\b/;
+
+  const writingSignals =
+    /\b(write me|draft|rewrite|polish|proofread|essay|article|story|script|email|letter|proposal|blog post|caption)\b/;
+
+  if (codingSignals.test(text)) return CODING_CHAT_MODEL;
+  if (reasoningSignals.test(text)) return REASONING_CHAT_MODEL;
+  if (writingSignals.test(text)) return WRITING_CHAT_MODEL;
+
+  return currentModelId;
+}
