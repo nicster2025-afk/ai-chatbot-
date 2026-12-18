@@ -52,23 +52,21 @@ export async function POST(request: Request) {
     });
 
     if (!validatedFile.success) {
-      const errorMessage = validatedFile.error.issues
-        .map((issue) => issue.message)
-        .join(", ");
-
       return NextResponse.json(
-        { error: errorMessage },
+        {
+          error: validatedFile.error.issues
+            .map((issue) => issue.message)
+            .join(", "),
+        },
         { status: 400 }
       );
     }
 
     if (!process.env.BLOB_READ_WRITE_TOKEN) {
-      console.error(
-        "ARCH upload error: BLOB_READ_WRITE_TOKEN is missing."
-      );
+      console.error("ARCH: BLOB_READ_WRITE_TOKEN is missing.");
 
       return NextResponse.json(
-        { error: "Image storage is not configured on the server." },
+        { error: "Image storage is not configured." },
         { status: 500 }
       );
     }
@@ -80,29 +78,18 @@ export async function POST(request: Request) {
 
     const fileBuffer = await fileEntry.arrayBuffer();
 
-    try {
-      const data = await put(safeName, fileBuffer, {
-        access: "public",
-        contentType: fileEntry.type,
-        addRandomSuffix: true,
-      });
+    const data = await put(safeName, fileBuffer, {
+      access: "public",
+      contentType: fileEntry.type,
+      addRandomSuffix: true,
+    });
 
-      return NextResponse.json(data);
-    } catch (error) {
-      console.error("ARCH Vercel Blob upload error:", error);
-
-      return NextResponse.json(
-        {
-          error: "Upload failed. Check the Vercel function logs.",
-        },
-        { status: 500 }
-      );
-    }
+    return NextResponse.json(data);
   } catch (error) {
-    console.error("ARCH file upload request error:", error);
+    console.error("ARCH image upload error:", error);
 
     return NextResponse.json(
-      { error: "Failed to process upload request." },
+      { error: "Image upload failed. Please try again." },
       { status: 500 }
     );
   }
