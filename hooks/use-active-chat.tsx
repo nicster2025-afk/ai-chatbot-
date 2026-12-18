@@ -9,6 +9,7 @@ import {
   type Dispatch,
   type ReactNode,
   type SetStateAction,
+  useCallback,
   useContext,
   useEffect,
   useMemo,
@@ -26,7 +27,11 @@ import { DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
 import type { Vote } from "@/lib/db/schema";
 import { ChatbotError } from "@/lib/errors";
 import type { ChatMessage } from "@/lib/types";
-import { fetcher, fetchWithErrorHandlers, generateUUID } from "@/lib/utils";
+import {
+  fetcher,
+  fetchWithErrorHandlers,
+  generateUUID,
+} from "@/lib/utils";
 
 type ActiveChatContextValue = {
   chatId: string;
@@ -49,50 +54,65 @@ type ActiveChatContextValue = {
   setShowCreditCardAlert: Dispatch<SetStateAction<boolean>>;
 };
 
-const ActiveChatContext = createContext<ActiveChatContextValue | null>(null);
+const ActiveChatContext =
+  createContext<ActiveChatContextValue | null>(null);
 
 function extractChatId(pathname: string): string | null {
   const match = pathname.match(/\/chat\/([^/]+)/);
   return match ? match[1] : null;
 }
 
-export function ActiveChatProvider({ children }: { children: ReactNode }) {
+export function ActiveChatProvider({
+  children,
+}: {
+  children: ReactNode;
+}) {
   const pathname = usePathname();
   const { setDataStream, setWaitingStatus } = useDataStream();
   const { mutate } = useSWRConfig();
 
   const chatIdFromUrl = extractChatId(pathname);
   const isNewChat = !chatIdFromUrl;
+
   const newChatIdRef = useRef(generateUUID());
   const prevPathnameRef = useRef(pathname);
 
   if (isNewChat && prevPathnameRef.current !== pathname) {
     newChatIdRef.current = generateUUID();
   }
+
   prevPathnameRef.current = pathname;
 
   const chatId = chatIdFromUrl ?? newChatIdRef.current;
 
-  const [currentModelId, setCurrentModelId] = useState(DEFAULT_CHAT_MODEL);
+  const [currentModelId, setCurrentModelIdState] =
+    useState(DEFAULT_CHAT_MODEL);
+
   const currentModelIdRef = useRef(currentModelId);
-  useEffect(() => {
-    currentModelIdRef.current = currentModelId;
-  }, [currentModelId]);
+
+  const setCurrentModelId = useCallback((id: string) => {
+    currentModelIdRef.current = id;
+    setCurrentModelIdState(id);
+  }, []);
 
   const [input, setInput] = useState("");
-  const [showCreditCardAlert, setShowCreditCardAlert] = useState(false);
+  const [showCreditCardAlert, setShowCreditCardAlert] =
+    useState(false);
 
   const { data: chatData, isLoading } = useSWR(
     isNewChat
       ? null
       : `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/messages?chatId=${chatId}`,
     fetcher,
-    { revalidateOnFocus: false }
+    {
+      revalidateOnFocus: false,
+    }
   );
 
   const initialMessages: ChatMessage[] = isNewChat
     ? []
     : (chatData?.messages ?? []);
+
   const visibility: VisibilityType = isNewChat
     ? "private"
     : (chatData?.visibility ?? "private");
@@ -110,52 +130,74 @@ export function ActiveChatProvider({ children }: { children: ReactNode }) {
     generateId: generateUUID,
     id: chatId,
     messages: initialMessages,
+
     onData: (dataPart) => {
       if (dataPart.type === "data-waiting-status") {
         setWaitingStatus(dataPart.data);
         return;
       }
+
       setDataStream((ds) => (ds ? [...ds, dataPart] : []));
     },
+
     onError: (error) => {
-      if (error.message?.includes("AI Gateway requires a valid credit card")) {
+      if (
+        error.message?.includes(
+          "AI Gateway requires a valid credit card"
+        )
+      ) {
         setShowCreditCardAlert(true);
       } else if (error instanceof ChatbotError) {
-        toast({ description: error.message, type: "error" });
+        toast({
+          description: error.message,
+          type: "error",
+        });
       } else {
         toast({
-          description: error.message || "Oops, an error occurred!",
+          description:
+            error.message || "Oops, an error occurred!",
           type: "error",
         });
       }
     },
+
     onFinish: () => {
       mutate(unstable_serialize(getChatHistoryPaginationKey));
     },
+
     sendAutomaticallyWhen: ({ messages: currentMessages }) => {
       const lastMessage = currentMessages.at(-1);
+
       return (
         lastMessage?.parts?.some(
           (part) =>
             "state" in part &&
             part.state === "approval-responded" &&
             "approval" in part &&
-            (part.approval as { approved?: boolean })?.approved === true
+            (part.approval as { approved?: boolean })?.approved ===
+              true
         ) ?? false
       );
     },
+
     transport: new DefaultChatTransport({
       api: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/chat`,
       fetch: fetchWithErrorHandlers,
+
       prepareSendMessagesRequest(request) {
         const lastMessage = request.messages.at(-1);
+
         const isToolApprovalContinuation =
           lastMessage?.role !== "user" ||
           request.messages.some((msg) =>
             msg.parts?.some((part) => {
-              const { state } = part as { state?: string };
+              const { state } = part as {
+                state?: string;
+              };
+
               return (
-                state === "approval-responded" || state === "output-denied"
+                state === "approval-responded" ||
+                state === "output-denied"
               );
             })
           );
@@ -163,11 +205,14 @@ export function ActiveChatProvider({ children }: { children: ReactNode }) {
         return {
           body: {
             id: request.id,
+
             ...(isToolApprovalContinuation
               ? { messages: request.messages }
               : { message: lastMessage }),
+
             selectedChatModel: currentModelIdRef.current,
             selectedVisibilityType: visibility,
+
             ...request.body,
           },
         };
@@ -176,14 +221,21 @@ export function ActiveChatProvider({ children }: { children: ReactNode }) {
   });
 
   useEffect(() => {
-    if (status === "submitted" || status === "ready" || status === "error") {
+    if (
+      status === "submitted" ||
+      status === "ready" ||
+      status === "error"
+    ) {
       setWaitingStatus(undefined);
     }
   }, [status, setWaitingStatus]);
 
   const loadedChatIds = useRef(new Set<string>());
 
-  if (isNewChat && !loadedChatIds.current.has(newChatIdRef.current)) {
+  if (
+    isNewChat &&
+    !loadedChatIds.current.has(newChatIdRef.current)
+  ) {
     loadedChatIds.current.add(newChatIdRef.current);
   }
 
@@ -191,6 +243,7 @@ export function ActiveChatProvider({ children }: { children: ReactNode }) {
     if (loadedChatIds.current.has(chatId)) {
       return;
     }
+
     if (chatData?.messages) {
       loadedChatIds.current.add(chatId);
       setMessages(chatData.messages);
@@ -198,9 +251,11 @@ export function ActiveChatProvider({ children }: { children: ReactNode }) {
   }, [chatId, chatData?.messages, setMessages]);
 
   const prevChatIdRef = useRef(chatId);
+
   useEffect(() => {
     if (prevChatIdRef.current !== chatId) {
       prevChatIdRef.current = chatId;
+
       if (isNewChat) {
         setMessages([]);
       }
@@ -213,23 +268,30 @@ export function ActiveChatProvider({ children }: { children: ReactNode }) {
         .split("; ")
         .find((row) => row.startsWith("chat-model="))
         ?.split("=")[1];
+
       if (cookieModel) {
-        setCurrentModelId(decodeURIComponent(cookieModel));
+        setCurrentModelId(
+          decodeURIComponent(cookieModel)
+        );
       }
     }
-  }, [chatData, isNewChat]);
+  }, [chatData, isNewChat, setCurrentModelId]);
 
   const hasAppendedQueryRef = useRef(false);
+
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const query = params.get("query");
+
     if (query && !hasAppendedQueryRef.current) {
       hasAppendedQueryRef.current = true;
+
       window.history.replaceState(
         {},
         "",
         `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/chat/${chatId}`
       );
+
       sendMessage({
         parts: [{ text: query, type: "text" }],
         role: "user" as const,
@@ -244,14 +306,18 @@ export function ActiveChatProvider({ children }: { children: ReactNode }) {
     setMessages,
   });
 
-  const isReadonly = isNewChat ? false : (chatData?.isReadonly ?? false);
+  const isReadonly = isNewChat
+    ? false
+    : (chatData?.isReadonly ?? false);
 
   const { data: votes } = useSWR<Vote[]>(
     !isReadonly && messages.length >= 2
       ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/vote?chatId=${chatId}`
       : null,
     fetcher,
-    { revalidateOnFocus: false }
+    {
+      revalidateOnFocus: false,
+    }
   );
 
   const value = useMemo<ActiveChatContextValue>(
@@ -291,6 +357,7 @@ export function ActiveChatProvider({ children }: { children: ReactNode }) {
       isLoading,
       votes,
       currentModelId,
+      setCurrentModelId,
       showCreditCardAlert,
     ]
   );
@@ -304,8 +371,12 @@ export function ActiveChatProvider({ children }: { children: ReactNode }) {
 
 export function useActiveChat() {
   const context = useContext(ActiveChatContext);
+
   if (!context) {
-    throw new Error("useActiveChat must be used within ActiveChatProvider");
+    throw new Error(
+      "useActiveChat must be used within ActiveChatProvider"
+    );
   }
+
   return context;
 }
