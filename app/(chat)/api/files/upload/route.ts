@@ -62,8 +62,12 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!process.env.BLOB_READ_WRITE_TOKEN) {
-      console.error("ARCH: BLOB_READ_WRITE_TOKEN is missing.");
+    const token = process.env.ARCH_PUBLIC_BLOB_READ_WRITE_TOKEN;
+
+    if (!token) {
+      console.error(
+        "ARCH public Blob token is missing."
+      );
 
       return NextResponse.json(
         { error: "Image storage is not configured." },
@@ -82,6 +86,7 @@ export async function POST(request: Request) {
       access: "public",
       contentType: fileEntry.type,
       addRandomSuffix: true,
+      token,
     });
 
     return NextResponse.json(data);
