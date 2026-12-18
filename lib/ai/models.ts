@@ -1,3 +1,4 @@
+
 export type ModelCapabilities = {
   tools: boolean;
   vision: boolean;
@@ -13,120 +14,128 @@ export type ChatModel = {
   reasoningEffort?: "none" | "minimal" | "low" | "medium" | "high";
 };
 
-export const DEFAULT_CHAT_MODEL = "moonshotai/kimi-k2.5";
+export const DEFAULT_CHAT_MODEL = "openai/gpt-oss-120b";
+export const VISION_CHAT_MODEL = "google/gemini-2.5-flash";
+export const CODING_CHAT_MODEL = "alibaba/qwen3-coder-next";
+export const REASONING_CHAT_MODEL = "deepseek/deepseek-v3.2";
+export const WRITING_CHAT_MODEL = "anthropic/claude-sonnet-4.5";
 
 export const titleModel: ChatModel = {
-  id: "moonshotai/kimi-k2.5",
-  name: "ARCH Astra",
-  provider: "moonshotai",
-  description: "ARCH title generation",
+  id: "openai/gpt-oss-20b",
+  name: "ARCH Swift",
+  provider: "openai",
+  description: "Fast title generation",
 };
 
 export const chatModels: ChatModel[] = [
   {
-    id: "moonshotai/kimi-k2.5",
-    name: "ARCH Astra",
-    provider: "moonshotai",
-    description: "A versatile model for complex tasks, research, writing and coding.",
-  },
-  {
-    id: "moonshotai/kimi-k2.6",
-    name: "ARCH Kimi",
-    provider: "moonshotai",
-    description: "Advanced reasoning, long-context work and detailed problem-solving.",
+    id: "openai/gpt-oss-120b",
+    name: "ARCH Titan",
+    provider: "openai",
+    description: "Your main assistant for general tasks and demanding work.",
   },
   {
     id: "deepseek/deepseek-v3.2",
     name: "ARCH DeepSeek",
     provider: "deepseek",
-    description: "Technical problem-solving, coding and structured reasoning.",
+    description: "Technical reasoning, analysis and complex problem-solving.",
   },
   {
-    id: "anthropic/claude-sonnet-4.6",
+    id: "anthropic/claude-sonnet-4.5",
     name: "ARCH Muse",
     provider: "anthropic",
-    description: "Careful writing, analysis and software engineering.",
+    description: "Writing, editing and careful analysis.",
   },
   {
-    id: "google/gemini-3.5-flash",
-    name: "ARCH Sage",
+    id: "google/gemini-2.5-flash",
+    name: "ARCH Vision",
     provider: "google",
-    description: "Fast multimodal assistance for everyday work.",
+    description: "Image understanding and visual questions.",
   },
   {
-    id: "google/gemini-3.5-flash-lite",
+    id: "google/gemini-2.5-flash-lite",
     name: "ARCH Flash",
     provider: "google",
-    description: "Lightweight, quick responses for everyday tasks.",
-  },
-  {
-    id: "alibaba/qwen3.5-flash",
-    name: "ARCH Nova",
-    provider: "alibaba",
-    description: "Fast general-purpose reasoning and assistance.",
+    description: "Fast everyday assistance.",
   },
   {
     id: "alibaba/qwen3-coder-next",
     name: "ARCH Orbit",
     provider: "alibaba",
-    description: "A coding-focused model for software development.",
+    description: "Software development and coding tasks.",
   },
   {
-    id: "openai/gpt-oss-120b",
-    name: "ARCH Titan",
-    provider: "openai",
-    description: "A larger open model for demanding reasoning and technical work.",
+    id: "moonshotai/kimi-k2.5",
+    name: "ARCH Kimi",
+    provider: "moonshotai",
+    description: "Long-context work and general reasoning.",
+  },
+  {
+    id: "moonshotai/kimi-k2.6",
+    name: "ARCH Kimi Plus",
+    provider: "moonshotai",
+    description: "Advanced long-context assistance.",
   },
   {
     id: "openai/gpt-oss-20b",
     name: "ARCH Swift",
     provider: "openai",
-    description: "Lightweight assistance for quick questions and everyday coding.",
+    description: "Quick responses and lightweight tasks.",
   },
 ];
+
+const capabilityDefaults: Record<string, ModelCapabilities> = {
+  "openai/gpt-oss-120b": {
+    tools: true,
+    vision: false,
+    reasoning: true,
+  },
+  "openai/gpt-oss-20b": {
+    tools: true,
+    vision: false,
+    reasoning: true,
+  },
+  "deepseek/deepseek-v3.2": {
+    tools: true,
+    vision: false,
+    reasoning: true,
+  },
+  "anthropic/claude-sonnet-4.5": {
+    tools: true,
+    vision: true,
+    reasoning: true,
+  },
+  "google/gemini-2.5-flash": {
+    tools: true,
+    vision: true,
+    reasoning: true,
+  },
+  "google/gemini-2.5-flash-lite": {
+    tools: true,
+    vision: true,
+    reasoning: false,
+  },
+  "alibaba/qwen3-coder-next": {
+    tools: true,
+    vision: false,
+    reasoning: true,
+  },
+  "moonshotai/kimi-k2.5": {
+    tools: true,
+    vision: true,
+    reasoning: true,
+  },
+  "moonshotai/kimi-k2.6": {
+    tools: true,
+    vision: true,
+    reasoning: true,
+  },
+};
 
 export async function getCapabilities(): Promise<
   Record<string, ModelCapabilities>
 > {
-  const results = await Promise.all(
-    chatModels.map(async (model) => {
-      try {
-        const response = await fetch(
-          `https://ai-gateway.vercel.sh/v1/models/${model.id}/endpoints`,
-          { next: { revalidate: 3600 } }
-        );
-
-        if (!response.ok) {
-          return [model.id, { reasoning: false, tools: false, vision: false }];
-        }
-
-        const json = await response.json();
-        const endpoints = json.data?.endpoints ?? [];
-        const parameters = new Set(
-          endpoints.flatMap(
-            (endpoint: { supported_parameters?: string[] }) =>
-              endpoint.supported_parameters ?? []
-          )
-        );
-        const modalities = new Set(
-          json.data?.architecture?.input_modalities ?? []
-        );
-
-        return [
-          model.id,
-          {
-            reasoning: parameters.has("reasoning"),
-            tools: parameters.has("tools"),
-            vision: modalities.has("image"),
-          },
-        ];
-      } catch {
-        return [model.id, { reasoning: false, tools: false, vision: false }];
-      }
-    })
-  );
-
-  return Object.fromEntries(results);
+  return capabilityDefaults;
 }
 
 export const isDemo = process.env.IS_DEMO === "1";
@@ -223,10 +232,12 @@ export async function getModelAvailability(
       `https://ai-gateway.vercel.sh/v1/models/${model.id}/endpoints`,
       { next: { revalidate: 60 } }
     );
+
     if (!response.ok) return "unknown";
 
     const json = await response.json();
     const endpoints = (json.data?.endpoints ?? []) as GatewayEndpoint[];
+
     if (endpoints.length === 0) return "unknown";
 
     return endpoints.some(isEndpointImpacted) ? "impacted" : "healthy";
