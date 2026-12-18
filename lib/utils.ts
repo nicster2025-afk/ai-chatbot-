@@ -1,3 +1,4 @@
+
 import type {
   UIMessage,
   UIMessagePart,
@@ -13,12 +14,49 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+/**
+ * Safely handles API error responses.
+ * Some servers return plain text instead of JSON.
+ */
+async function handleErrorResponse(response: Response): Promise<never> {
+  const rawBody = await response.clone().text();
+
+  let payload: {
+    code?: string;
+    cause?: string;
+    message?: string;
+  } | null = null;
+
+  try {
+    payload = JSON.parse(rawBody);
+  } catch {
+    payload = null;
+  }
+
+  if (
+    payload?.code &&
+    /^[a-z_]+:[a-z_]+$/.test(payload.code)
+  ) {
+    throw new ChatbotError(
+      payload.code as ErrorCode,
+      payload.cause || payload.message || undefined,
+    );
+  }
+
+  const detail = rawBody.trim()
+    ? rawBody.trim().slice(0, 500)
+    : response.statusText || 'No response body was returned.';
+
+  throw new Error(
+    `ARCH API error (${response.status}): ${detail}`,
+  );
+}
+
 export const fetcher = async (url: string) => {
   const response = await fetch(url);
 
   if (!response.ok) {
-    const { code, cause } = await response.json();
-    throw new ChatbotError(code as ErrorCode, cause);
+    await handleErrorResponse(response);
   }
 
   return response.json();
@@ -32,8 +70,7 @@ export async function fetchWithErrorHandlers(
     const response = await fetch(input, init);
 
     if (!response.ok) {
-      const { code, cause } = await response.json();
-      throw new ChatbotError(code as ErrorCode, cause);
+      await handleErrorResponse(response);
     }
 
     return response;
@@ -58,8 +95,13 @@ export function getDocumentTimestampByIndex(
   documents: Document[],
   index: number,
 ) {
-  if (!documents) { return new Date(); }
-  if (index > documents.length) { return new Date(); }
+  if (!documents) {
+    return new Date();
+  }
+
+  if (index > documents.length) {
+    return new Date();
+  }
 
   return documents[index].createdAt;
 }
@@ -82,6 +124,6 @@ export function convertToUIMessages(messages: DBMessage[]): ChatMessage[] {
 export function getTextFromMessage(message: ChatMessage | UIMessage): string {
   return message.parts
     .filter((part) => part.type === 'text')
-    .map((part) => (part as { type: 'text'; text: string}).text)
+    .map((part) => (part as { type: 'text'; text: string }).text)
     .join('');
 }
